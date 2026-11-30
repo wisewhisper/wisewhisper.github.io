@@ -428,11 +428,13 @@ body[data-museum-hall="wave"] .station .display{
   get('lobby').hidden = !isLobby;
   get('lobby-link').hidden = isLobby || studentCopy;
   get('instructions').hidden = room.hidden = get('movement-console').hidden = isLobby;
+  if (isWave) get('instructions').textContent = '방향 버튼으로 전시관을 둘러보거나 해설사를 눌러 전시를 살펴보세요.';
   const voiceExample = isLobby ? '파동 전시관으로 가' : isWave ? '정상파 쪽으로 가' : '프리즘 전시관 쪽으로 가';
   get('voice-help').textContent = '음성 조작을 켜고 “' + voiceExample + '”라고 말하세요.';
   get('voice-examples').textContent = '말해 보세요. “' + voiceExample + '”.';
   const bubble = get('bubble'), bubbleView = get('bubble-view'), narration = get('narration');
   const details = get('details'), lab = get('lab'), frame = lab.querySelector('iframe');
+  if (isWave) frame.title = '파동과 소리 시뮬레이션';
   const stations = [...room.querySelectorAll('.station')];
   const directions = {up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
   const keys = {arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};
@@ -459,6 +461,7 @@ body[data-museum-hall="wave"] .station .display{
 
   let walkingUntil = 0;
   let speakingAttendant = null;
+  const recordedIntros = {"light-fiber": {"name": "광섬유", "question": "빛은 언제 코어 밖으로 빠져나갈까?"}, "light-prism": {"name": "프리즘", "question": "백색광은 왜 여러 색으로 퍼질까?"}, "light-rainbow": {"name": "쌍무지개", "question": "바깥쪽 띠는 왜 색 순서가 반대일까?"}, "wave-fiber": {"name": "파동의 중첩", "question": "두 펄스가 겹쳤다가 지나가면 각각 어떻게 될까요?"}, "wave-prism": {"name": "파동의 간섭", "question": "주파수가 같은 두 파동이 만나는 곳은 모두 더 크게 흔들릴까요?"}, "wave-rainbow": {"name": "정상파와 공명", "question": "진동이 큰 곳 옆에 거의 움직이지 않는 지점은 왜 생길까요?"}};
   let approachTimer;
   const introduced = new Set();
   const autoIntro = get('auto-intro-enabled');
@@ -603,8 +606,10 @@ body[data-museum-hall="wave"] .station .display{
 
   function stopNarration(resume = true) {
     if (!utterance) return;
+    const previous = utterance;
     resetNarration(resume);
-    window.speechSynthesis.cancel();
+    if (previous.isRecording) previous.pause();
+    else window.speechSynthesis.cancel();
   }
 
   function playNarration(key,automatic = false) {
@@ -614,8 +619,12 @@ body[data-museum-hall="wave"] .station .display{
       stopNarration();
       return;
     }
+    const item = exhibits[key];
+    const clipName = activeHall + '-' + key;
+    const clip = recordedIntros[clipName];
+    const useRecording = automatic && clip?.name === item.name && clip?.question === item.question;
     const synth = window.speechSynthesis;
-    if (!synth || !window.SpeechSynthesisUtterance) {
+    if (!useRecording && (!synth || !window.SpeechSynthesisUtterance)) {
       status.textContent = '이 브라우저에서는 작품 보기에서 해설을 읽을 수 있어요.';
       return;
     }
@@ -627,29 +636,36 @@ body[data-museum-hall="wave"] .station .display{
       listener?.abort();
       voiceState.textContent = '해설을 읽은 뒤 마이크를 다시 연결해요.';
     }
-    const item = exhibits[key];
     const script = automatic ? item.name + ' 전시입니다. ' + item.question :
       item.question + ' ' + item.description;
-    const speech = new SpeechSynthesisUtterance(script);
+    const speech = useRecording ? new Audio('intro/' + clipName + '.mp3') : new SpeechSynthesisUtterance(script);
     speech.autoIntro = automatic;
-    speech.onstart = () => {
+    speech.isRecording = useRecording;
+    const onStart = () => {
       if (utterance === speech) introduced.add(key);
     };
-    speech.lang = 'ko-KR';
-    speech.rate = .92;
-    const voices = synth.getVoices().filter(candidate => /^ko(?:[-_]|$)/i.test(candidate.lang));
-    const preferred = voices.find(candidate => candidate.localService) || voices[0];
-    if (preferred) speech.voice = preferred;
-    speech.onend = () => {
+    if (useRecording) speech.onplaying = onStart;
+    else {
+      speech.onstart = onStart;
+      speech.lang = 'ko-KR';
+      speech.rate = .92;
+      const voices = synth.getVoices().filter(candidate => /^ko(?:[-_]|$)/i.test(candidate.lang));
+      const preferred = voices.find(candidate => candidate.localService) || voices[0];
+      if (preferred) speech.voice = preferred;
+    }
+    const finish = () => {
       if (utterance !== speech) return;
       introduced.add(key);
       resetNarration();
     };
-    speech.onerror = () => {
+    if (useRecording) speech.onended = finish;
+    else speech.onend = finish;
+    const playbackError = () => {
       if (utterance !== speech) return;
       resetNarration();
       status.textContent = '음성 해설을 재생하지 못했어요. 작품 보기에서 같은 내용을 읽을 수 있어요.';
     };
+    speech.onerror = playbackError;
     utterance = speech;
     speakingAttendant = room.querySelector('[data-guide="' + key + '"]');
     speakingAttendant.dataset.speaking = 'true';
@@ -658,7 +674,8 @@ body[data-museum-hall="wave"] .station .display{
       button.textContent = '재생 중지';
       button.setAttribute('aria-pressed','true');
     }
-    synth.speak(speech);
+    if (useRecording) speech.play().catch(playbackError);
+    else synth.speak(speech);
   }
 
   narration.addEventListener('click', () => playNarration(nearby));
@@ -1379,7 +1396,7 @@ body[data-museum-hall="wave"] .station .display{
 </script>
 
 <!-- WiseWhisper catalogue navigation -->
-<a id="ww-catalogue-return" href="../../index.html?unit=05_%EB%B9%9B%EA%B3%BC_%EA%B4%91%ED%95%99#catalogue" aria-label="목록으로 돌아가기" style="position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:100000;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #8298a8;border-radius:10px;background:#183344;color:#fff;font:700 13px/1.3 system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 12px #0005;white-space:nowrap">← 목록으로 돌아가기</a>
+<a id="ww-catalogue-return" href="../index.html" aria-label="목록으로 돌아가기" style="position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:100000;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #8298a8;border-radius:10px;background:#183344;color:#fff;font:700 13px/1.3 system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 12px #0005;white-space:nowrap">← 목록으로 돌아가기</a>
 <script src="../../catalogue-return.js?v=20261127-nav1"></script>
 </body>
 </html>
