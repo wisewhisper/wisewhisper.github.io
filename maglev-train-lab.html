@@ -23,13 +23,13 @@ function train(k,x,y,w){return `<g transform="translate(${x} ${y})"><path d="M0 
 function graph(x,y,w,h,tmax,min,max,history,fn,color,title,target){const X=t=>x+w*t/tmax,Y=n=>y+h-h*(n-min)/(max-min);let s=rect(x,y,w,h,"#111e2d",5,"#30475b")+tx(x,y-12,title,F,17,"start");for(let j=0;j<=4;j++){const a=min+(max-min)*j/4;s+=ln(x,Y(a),x+w,Y(a),"#2b4054")+tx(x-7,Y(a)+4,fmt(a,1),F,11,"end");const t=tmax*j/4;s+=ln(X(t),y,X(t),y+h,"#2b4054")+tx(X(t),y+h+17,fmt(t,1),F,11);}if(target!==undefined)s+=ln(x,Y(target),x+w,Y(target),G,1.5,'stroke-dasharray="5 4"');if(history.length)s+=poly(history.map(p=>[X(p.t),Y(clamp(fn(p),min,max))]),color,2.8);return s+tx(x+w+8,y+h+17,"s",F,11,"start");}
 function labels(k,ids){for(const [id,unit] of ids)$(id+"Val").textContent=v(id)+" "+unit;const s=k==="lift"?L:M;$(k+"Start").disabled=running||!!s.done;$(k+"Pause").disabled=!running;$(k+"Status").textContent=(s.done|| (running?"진행 중":"시작 준비 / 정지"))+" · 실제 모델 시간 "+fmt(s.t,3)+" s";}
 function stats(k,a){a.forEach((p,i)=>$(k+"Stat"+i).textContent=p);}
-function drawLift(){const m=v("mass"),target=v("target")/1000,mode=$("mode").value,p=ems(L.gap,L.up,m,target,mode),scale=6,railY=125,magY=railY+L.gap*1000*scale;
+function drawLift(){const m=v("mass"),target=v("target")/1000,mode=$("mode").value,p=ems(L.gap,L.up,m,target,mode),scale=4.0,railY=125,magY=railY+L.gap*1000*scale;
 let s=base("l")+tx(480,29,"전자석 흡인식 부상(EMS) · 부상력과 중력",F,21)+rect(20,44,570,270,"#111e2d",8,"#30475b");
 s+=rect(58,98,465,27,"#687e90",4,"#c2d2df")+tx(290,87,"강자성 가이드 레일",F,16);
 s+=rect(133,magY,310,22,"#314e63",4,"#9cc8df")+rect(155,magY+22,265,13,"#8a6844",3)+tx(288,magY+17,"차체에 연결된 전자석",F,13);
 s+=ln(75,railY,75,magY,G,1.5)+ln(68,railY,82,railY,G,1.5)+ln(68,magY,82,magY,G,1.5)+tx(85,(railY+magY)/2+5,fmt(L.gap*1000,2)+" mm",G,14,"start");
 for(let j=0;j<7;j++){const x=155+j*44;s+=ln(x,magY-2,x,railY+2,"#657fb0",1,'stroke-dasharray="3 3"');}
-const fs=55/Math.max(p.lift,m*g);s+=arrow(470,magY+9,470,magY+9-p.lift*fs,C,3.5)+arrow(520,magY+9,520,magY+9+m*g*fs,O,3.5)+tx(455,magY-10,"F",C,15)+tx(541,magY+26,"mg",O,15);
+const fs=55/Math.max(p.lift,m*g);s+=arrow(470,magY+9,470,magY+9-p.lift*fs,C,3.5)+arrow(520,magY-6,520,magY-6+m*g*fs,O,3.5)+tx(455,magY-10,"F",C,15)+tx(541,magY+18,"mg",O,15);
 s+=tx(305,302,"단면 모형: 실제 EMS는 가이드웨이를 감싸는 구조를 사용",F,12);
 s+=rect(607,44,331,270,"#111e2d",8,"#30475b")+tx(772,74,"부상 높이 제어",F,20)+tx(772,109,"F ≈ K I² / gap²",C,22)+tx(772,140,"F = mg 일 때 힘의 평형",G,17)+tx(623,175,"전류 I / I₀ = "+fmt(p.i,3),P,16,"start")+tx(623,205,"위쪽 가속도 "+fmt(p.a,2)+" m/s²",F,15,"start")+tx(623,235,mode==="feedback"?"센서 → 제어기 → 전자석":"고정 전류 · 피드백 없음",mode==="feedback"?G:O,16,"start")+tx(623,265,"기준 전류 I₀: 1 t, 간격 10 mm",F,13,"start")+tx(623,290,"공극은 실제 값 · 단면은 확대",F,13,"start");
 s+=graph(64,353,835,105,2,0,30,L.history,p=>p.gap*1000,C,"공극–시간 그래프 (mm) · 초록 점선: 목표 공극",target*1000);
