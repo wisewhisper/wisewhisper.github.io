@@ -1,6 +1,48 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>노이즈 캔슬링 통합실험실</title><style>*{box-sizing:border-box}body{margin:0;background:#05080d;color:#eaf3fc;font-family:system-ui,sans-serif}header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 16px}h1{font-size:clamp(19px,2.1vw,27px);margin:0}a{color:#9ddcff}nav{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 8px}button,input,select{font:inherit}button,select{background:#172433;color:#eaf3fc;border:1px solid #49617a;border-radius:8px;padding:8px 11px}button{cursor:pointer}button[aria-selected=true],button.primary{background:#174b69;border-color:#75cfff}button:disabled{opacity:.42;cursor:default}main{padding:0 16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:12px;align-items:start}.stage,.panel{min-width:0;background:#0d1520;border:1px solid #293b50;border-radius:12px;padding:10px}.stage svg{display:block;width:100%;height:auto;max-height:calc(100vh - 245px);background:#080e18;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}.stat{padding:7px;background:#132130;border-radius:7px;min-width:0}.stat small{display:block;color:#afc5d8;font-size:12px}.stat b{font-size:clamp(14px,1.5vw,20px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.controls label{display:flex;justify-content:space-between;gap:4px;font-size:14px;margin:10px 0 4px}.controls input{width:100%;accent-color:#62c8ff}.controls select{width:100%}.buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.buttons button{flex:1;white-space:nowrap}.note{font-size:13px;color:#b8cddd;line-height:1.45;margin:7px 0}.status{font-size:14px;color:#a2e7c9;margin:7px 0 0;min-height:20px}.concept{max-width:950px;line-height:1.8;margin:auto}.concept h2{font-size:20px;color:#9bdfff}footer{padding:8px 16px;color:#a5b5c6;font-size:11px}[hidden]{display:none!important}:focus-visible{outline:3px solid #ffd66b;outline-offset:3px}@media(max-width:760px){header{padding:10px 12px;gap:6px}main{padding:0 8px}nav{padding:0 8px 8px}.layout{grid-template-columns:1fr}.stage svg{max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.controls input{min-height:26px}.stat b{font-size:17px}}/* Optional scene enlargement: keep the default whole-scene view. */
 .scene-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 5px;flex-wrap:wrap}.scene-tools button{font-size:13px;padding:5px 10px;border:1px solid #49617a;background:#172433;color:#eaf3fc;border-radius:7px;cursor:pointer}.scene-tools button[aria-pressed=true]{border-color:#75cfff;background:#174b69}.scene-hint{font-size:12px;color:#a9c1d3}.scene-scroll{min-width:0;width:100%;overflow:auto;border-radius:8px;overscroll-behavior-x:contain;scrollbar-color:#587991 #101a28}.scene-scroll.is-expanded svg{width:max(100%,1120px);max-width:none!important;max-height:none!important;height:auto!important;min-height:0!important;flex:none}.scene-scroll:focus-visible,.scene-tools button:focus-visible{outline:2px solid #ffd66b;outline-offset:2px}@media(max-width:760px){.scene-tools button{min-height:36px}.scene-scroll.is-expanded svg{width:max(100%,1120px)}.scene-hint{font-size:12px}.stage{min-width:0}}
 .prediction-check{border-top:1px solid #405268;margin-top:18px;padding-top:4px}.prediction-check details{border:1px solid #49617a;border-radius:8px;padding:10px 12px;background:#132130}.prediction-check summary{cursor:pointer;color:#9bdfff;font-weight:600;min-height:32px}.prediction-check details p{margin:8px 0 0;color:#eaf3fc}.prediction-check summary:focus-visible{outline:2px solid #ffd66b;outline-offset:3px}.stat b{overflow-wrap:anywhere}@media(max-width:760px){nav button{min-height:40px}.buttons button{min-height:40px}.controls input[type=range]{min-height:28px}.concept{overflow-wrap:anywhere}.concept table{font-size:13px}}
+/* Classroom and mobile layout v3 */
+.layout{align-items:start}
+.stage,.stage>section,.scene-scroll,.controls{min-width:0}
+.scene-scroll:not(.is-expanded)>svg{min-height:0!important;width:100%;height:auto;max-width:100%;margin-inline:auto}
+.scene-tools{min-height:32px;margin-bottom:5px}
+.scene-tools button,.lab-fullscreen{min-height:32px;white-space:normal}
+.stat b,.stat small,.controls label,.note,.status{overflow-wrap:anywhere}
+.controls label b{min-width:0;text-align:right}
+.controls input,.controls select{max-width:100%;min-width:0}
+.buttons button{min-width:0;white-space:normal}
+.concept{min-width:0;overflow-wrap:anywhere;overflow-x:auto}
+.lab-jump{display:none}
+@media(min-width:1000px) and (min-height:560px){
+ header{padding:8px 16px;gap:12px}
+ nav{padding-bottom:6px}
+ .layout{grid-template-columns:minmax(0,1fr) clamp(265px,22vw,310px);gap:10px}
+ .stage,.panel{padding:10px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:var(--lab-scene-height,calc(100vh - 230px))!important}
+ .controls{max-height:var(--lab-panel-height,calc(100vh - 105px));overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior-y:contain}
+ .controls label{margin-top:7px}
+ .stat{padding:6px 8px}
+ .stat small{font-size:12px}
+ .stat b{font-size:clamp(15px,1.5vw,22px)}
+}
+@media(min-width:761px) and (max-width:999px){.layout{grid-template-columns:minmax(0,1fr) 255px;gap:8px}.stage,.panel{padding:8px}.scene-scroll:not(.is-expanded)>svg{max-height:none!important}}
+@media(max-width:760px){
+ header{gap:6px;padding:8px 10px}header h1{width:100%;font-size:20px}
+ nav{gap:5px;padding:0 8px 8px}nav button{flex:1 1 135px;min-height:44px;padding:6px 8px;font-size:14px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:8px}
+ .stage,.panel{padding:8px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:none!important}
+ .scene-tools{justify-content:space-between;gap:5px}
+ .scene-tools button,.controls button,.controls select,.lab-fullscreen,.lab-jump{min-height:44px}
+ .scene-tools button{font-size:13px;padding:6px 9px}
+ .controls input[type=range]{min-height:32px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stat b{font-size:17px}
+ .lab-jump{display:inline-flex;align-items:center;justify-content:center}
+ .controls>.lab-jump{margin:0 0 7px}
+ .scene-scroll.is-expanded svg{width:max(100%,960px)}
+}
+@media(max-height:559px){.scene-scroll:not(.is-expanded)>svg{max-height:none!important;min-height:0!important}}
 </style></head><body><header><a href="index.html?unit=04_%ED%8C%8C%EB%8F%99%EA%B3%BC_%EC%86%8C%EB%A6%AC#catalogue">← 목록으로 돌아가기</a><h1>노이즈 캔슬링 통합실험실</h1></header><nav aria-label="실험 탭"><button id="tabphase" aria-selected="true">1. 상쇄 간섭</button><button id="tabanc" aria-selected="false">2. 능동 소음 제어와 지연</button><button id="tabconcept" aria-selected="false">3. 개념과 탐구</button></nav><main><section id="phase" class="layout" ><div class="stage"><svg id="phaseSvg" viewBox="0 0 960 500" role="img" aria-label="위상차와 진폭 조절"></svg><div class="stats"><div class="stat"><small>위상차</small><b id="phaseStat0"></b></div><div class="stat"><small>제어파 진폭 비율</small><b id="phaseStat1"></b></div><div class="stat"><small>잔류 진폭 비율</small><b id="phaseStat2"></b></div><div class="stat"><small>감쇠량 (음수: 증폭)</small><b id="phaseStat3"></b></div></div><p class="status" id="phaseStatus"></p></div><aside class="panel controls"><strong>위상차와 진폭 조절</strong><label for="freq">소음 진동수<b id="freqVal"></b></label><input id="freq" type="range" min="100" max="500" step="10" value="220"><label for="amp">제어파 / 소음 진폭 비율<b id="ampVal"></b></label><input id="amp" type="range" min="0" max="1.5" step="0.05" value="1"><label for="phaseAngle">제어파의 위상차<b id="phaseAngleVal"></b></label><input id="phaseAngle" type="range" min="0" max="360" step="5" value="180"><div class="buttons"><button id="perfect">완전 상쇄</button><button id="same">보강 간섭</button></div><div class="buttons"><button class="primary" id="phaseStart">시작 / 재개</button><button id="phasePause">정지</button><button id="phaseReset">초기화</button></div><label for="phaseListen">들을 소리</label><select id="phaseListen"><option value="original">원래 소음</option><option value="result" selected>제어 후 잔류 소음</option></select><div class="buttons"><button id="phaseSound">소리 켜기</button></div><p id="phaseMessage" class="note" aria-live="polite">소리는 기본적으로 꺼져 있습니다. 낮은 볼륨에서 재생하세요.</p><p class="note">두 파동의 진동수는 같습니다. 소음 진폭을 1로 두며, 세 그래프는 같은 진폭 축입니다. 조건을 바꾸면 화면과 소리가 정지합니다. dB는 상대 감쇠량이며 절대 음압 수준이 아닙니다.</p></aside></section><section id="anc" class="layout" hidden><div class="stage"><svg id="ancSvg" viewBox="0 0 960 500" role="img" aria-label="헤드폰 ANC 개념 모형"></svg><div class="stats"><div class="stat"><small>80 Hz 잔류 비율</small><b id="ancStat0"></b></div><div class="stat"><small>240 Hz 잔류 비율</small><b id="ancStat1"></b></div><div class="stat"><small>800 Hz 잔류 비율</small><b id="ancStat2"></b></div><div class="stat"><small>전체 RMS 감쇠량</small><b id="ancStat3"></b></div></div><p class="status" id="ancStatus"></p></div><aside class="panel controls"><strong>헤드폰 ANC 개념 모형</strong><label for="gain">제어 신호 이득<b id="gainVal"></b></label><input id="gain" type="range" min="0" max="1.5" step="0.05" value="1"><label for="delay">추가 시간 지연<b id="delayVal"></b></label><input id="delay" type="range" min="0" max="2" step="0.05" value="0.5"><div class="buttons"><button id="zeroDelay">이상적인 지연 0</button></div><div class="buttons"><button class="primary" id="ancStart">시작 / 재개</button><button id="ancPause">정지</button><button id="ancReset">초기화</button></div><label for="ancListen">들을 소리</label><select id="ancListen"><option value="original">원래 소음</option><option value="result" selected>제어 후 잔류 소음</option></select><div class="buttons"><button id="ancSound">소리 켜기</button></div><p id="ancMessage" class="note" aria-live="polite">소리는 기본적으로 꺼져 있습니다. 낮은 볼륨에서 재생하세요.</p><p class="note">세 소음 성분의 진폭은 같으며 지연은 귀 위치에서의 상대 시간 오차입니다. 제어파는 각 성분의 반전 신호를 지연시킨 것입니다. 그래프와 음원은 같은 모델을 사용합니다. 실제 헤드폰은 경로 전달함수와 적응 제어 등을 고려합니다.</p></aside></section><section id="concept" class="panel concept" hidden><h2>상쇄 간섭과 노이즈 캔슬링</h2><p>소음을 n(t)=sin(2πft), 제어파를 c(t)=A sin(2πft+φ)라고 하자. 두 음압 파형을 더하면 합성파의 진폭 비율 R=√(1+A²+2A cosφ)이다. A=1, φ=180°이면 이상적인 관찰 지점에서 R=0이 된다. 같은 위상에서는 오히려 보강 간섭이 일어난다. 진폭이 다르면 정확히 역위상이어도 잔류 소음이 남는다.</p><h2>시간 지연과 주파수</h2><p>반전된 신호의 상대 지연이 Δt이면 c(t)=−A sin[2πf(t−Δt)]이다. 위상차는 π−2πfΔt이며, 잔류 진폭은 √[(1−A)²+4A sin²(πfΔt)]이다. 특히 A=1이면 R=2|sin(πfΔt)|이다. 작은 지연에서 위상 오차는 주파수에 비례한다. 다만 지연이 커지면 위상은 주기적으로 되돌아오므로 모든 조건에서 단조롭게 증가하지는 않는다.</p><h2>감쇠량과 실제 ANC</h2><p>감쇠량 D=−20 log₁₀R (dB)이다. R=0인 이상적 상쇄에서 D는 이론상 무한대이며, R&gt;1이면 감쇠량은 음수(증폭)이다. 세 성분은 서로 다른 주파수의 같은 진폭이므로 충분한 시간 평균 또는 공통 주기에서 전체 RMS 잔류 비율은 √[(R₁²+R₂²+R₃²)/3]이다. 실제 헤드폰은 마이크, 제어 필터, 스피커의 전달 특성과 귀 위치를 고려해 제어 신호를 만든다. 한 지점에서 상쇄되었다고 모든 공간에서 소리가 사라지거나 음파 에너지가 없어지는 것은 아니다. 이 모형은 마이크를 사용하지 않으며 실제 외부 소음을 제거하지 않는다.</p><h2>탐구하기</h2><p>① 제어파의 위상차를 0°, 90°, 180°로 바꾸어 잔류 진폭을 비교한다. ② 진폭 비율을 0.5로 설정하고 역위상이어도 잔류 음이 남는지 확인한다. ③ 지연을 0에서 조금씩 늘려 80 Hz와 800 Hz의 잔류 비율을 비교한다. ④ 원래 소음과 잔류 소음을 같은 기기 볼륨으로 번갈아 듣는다.</p><aside class="prediction-check" aria-label="개념 확인"><h2>예측하고 확인하기</h2><p>같은 진동수의 제어파가 역위상이지만 진폭이 원래 소음의 절반이면 완전히 상쇄될까?</p><details><summary>실험으로 확인한 후 해설 보기</summary><p>아니다. 잔류 진폭은 원래 소음의 절반이다. 완전 상쇄에는 같은 진폭과 역위상이 필요하다.</p></details></aside></section></main><footer>© wisewhisper · 온라인 과학실험실 · 교육·비영리 이용 허용 · 저작권 표시 삭제 및 무단 공개 재배포·상업적 이용 금지</footer><script>(function lab(document,requestAnimationFrame,cancelAnimationFrame,AudioContextClass){
 "use strict";
 const $=id=>document.getElementById(id),v=id=>Number($(id).value),pi=Math.PI,C="#69d2ff",O="#ffc479",G="#91efb4",P="#c5a8ff",F="#dceaf5",fmt=(n,d=2)=>(Math.abs(n)<.5*10**(-d)?0:n).toFixed(d);
@@ -60,4 +102,49 @@ $("perfect").onclick=()=>{$("amp").value=1;$("phaseAngle").value=180;reset("phas
 for(const k of ["phase","anc","concept"])$("tab"+k).onclick=()=>{stop();tab=k;t=0;for(const n of ["phase","anc","concept"]){$(n).hidden=n!==k;$("tab"+n).setAttribute("aria-selected",String(n===k));}draw(k);};
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();draw(tab);}});
 draw("phase");draw("anc");return {single,multi,residual,ratios,totalRatio,attenuation,signal,isPlaying:()=>!!source,getTime:()=>t};
-})(document,requestAnimationFrame,cancelAnimationFrame,window.AudioContext||window.webkitAudioContext);</script><script>(function installSceneZoom(doc){let count=0;for(const svg of doc.querySelectorAll(".stage > svg")){const host=svg.parentElement;if(!host)continue;const tools=doc.createElement("div"),btn=doc.createElement("button"),hint=doc.createElement("span"),wrap=doc.createElement("div");tools.className="scene-tools";btn.type="button";btn.textContent="실험 화면 확대";btn.setAttribute("aria-pressed","false");hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label","실험 화면");host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);tools.append(hint,btn);btn.addEventListener("click",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"전체 화면 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}});count++;}return count;})(document);</script></body></html>
+})(document,requestAnimationFrame,cancelAnimationFrame,window.AudioContext||window.webkitAudioContext);</script><script>(function installClassroomLayout(doc,win){
+"use strict";
+const q=(s,el=doc)=>Array.from(el.querySelectorAll(s));
+const make=(label,cls,action)=>{const b=doc.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.addEventListener("click",action);return b;};
+const jump=el=>{if(!el)return;el.setAttribute("tabindex","-1");el.scrollIntoView({block:"start",behavior:"auto"});el.focus({preventScroll:true});};
+const scenes=q(".stage > svg, .stage > section > svg"),entries=[];
+let queued=false;
+const visible=el=>el.getClientRects().length>0;
+const outer=el=>{if(!visible(el))return 0;const s=win.getComputedStyle(el);return el.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0);};
+function fit(){
+ queued=false;
+ for(const {stage,host,wrap,layout} of entries){
+  if(!visible(wrap)||!layout)continue;
+  const y=stage.getBoundingClientRect().top+win.scrollY;
+  const avail=Math.max(220,win.innerHeight-y-12);
+  const chrome=q(":scope > *",stage).filter(el=>el!==host&&el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const nested=host===stage?0:q(":scope > *",host).filter(el=>el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const styles=win.getComputedStyle(stage);
+  const inset=(parseFloat(styles.paddingTop)||0)+(parseFloat(styles.paddingBottom)||0)+(parseFloat(styles.borderTopWidth)||0)+(parseFloat(styles.borderBottomWidth)||0);
+  const h=Math.max(220,Math.floor(avail-chrome-nested-inset-5))+"px",p=Math.floor(avail)+"px";
+  if(wrap.style.getPropertyValue("--lab-scene-height")!==h)wrap.style.setProperty("--lab-scene-height",h);
+  if(layout.style.getPropertyValue("--lab-panel-height")!==p)layout.style.setProperty("--lab-panel-height",p);
+ }
+}
+const schedule=()=>{if(!queued){queued=true;win.requestAnimationFrame(fit);}};
+const ro=typeof win.ResizeObserver==="function"?new win.ResizeObserver(schedule):null;
+const panels=new Map();
+for(const svg of scenes){
+ const host=svg.parentElement,stage=svg.closest(".stage"),layout=stage.closest(".layout"),panel=layout&&layout.querySelector(".controls");if(!host||!stage||!layout)continue;
+ const tools=doc.createElement("div"),hint=doc.createElement("span"),wrap=doc.createElement("div");
+ tools.className="scene-tools";hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";
+ wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label",svg.getAttribute("aria-label")||"실험 화면");
+ const btn=make("실험 화면 확대","",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"맞춤 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}schedule();});btn.setAttribute("aria-pressed","false");
+ host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);
+ if(panel){tools.append(make("조작부 ↓","lab-jump",()=>jump(panel)));if(!panels.has(panel)){panels.set(panel,stage);panel.prepend(make("실험 화면 ↑","lab-jump",()=>jump(stage)));}}
+ tools.append(hint,btn);entries.push({stage,host,wrap,layout});
+ if(ro){ro.observe(tools);for(const el of q(".stats,.status,.stepbox,.note",stage))ro.observe(el);}
+}
+const header=doc.querySelector("header");if(header&&doc.fullscreenEnabled&&doc.documentElement.requestFullscreen){
+ const full=make("⛶ 전체 화면","lab-fullscreen",async()=>{try{if(doc.fullscreenElement)await doc.exitFullscreen();else await doc.documentElement.requestFullscreen();}catch{full.textContent="전체 화면 사용 불가";}});
+ doc.addEventListener("fullscreenchange",()=>{full.textContent=doc.fullscreenElement?"전체 화면 종료":"⛶ 전체 화면";schedule();});header.append(full);
+}
+if(ro){for(const el of q("header,nav"))ro.observe(el);}
+if(typeof win.MutationObserver==="function")new win.MutationObserver(schedule).observe(doc.querySelector("main"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
+win.addEventListener("resize",schedule);schedule();
+})(document,window);</script></body></html>

@@ -1,6 +1,48 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>자기부상열차 통합실험실</title><style>*{box-sizing:border-box}body{margin:0;background:#05080d;color:#eaf3fc;font-family:system-ui,sans-serif}header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px}h1{font-size:clamp(19px,2.1vw,27px);margin:0}a{color:#9ddcff}nav{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 8px}button,input,select{font:inherit}button,select{background:#172433;color:#eaf3fc;border:1px solid #49617a;border-radius:8px;padding:8px 11px}button{cursor:pointer}button[aria-selected=true],button.primary{background:#174b69;border-color:#75cfff}button:disabled{opacity:.42;cursor:default}main{padding:0 16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:12px;align-items:start}.stage,.panel{min-width:0;background:#0d1520;border:1px solid #293b50;border-radius:12px;padding:10px}.stage svg{display:block;width:100%;height:auto;max-height:calc(100vh - 235px);background:#080e18;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}.stat{padding:7px;background:#132130;border-radius:7px;min-width:0}.stat small{display:block;color:#afc5d8;font-size:12px}.stat b{font-size:clamp(14px,1.5vw,20px);overflow-wrap:anywhere}.controls label{display:flex;justify-content:space-between;gap:4px;font-size:14px;margin:9px 0 3px}.controls input{width:100%;accent-color:#62c8ff}.controls select{width:100%}.buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.buttons button{flex:1;white-space:nowrap}.note{font-size:13px;color:#b8cddd;line-height:1.5;margin:8px 0}.status{font-size:14px;color:#a2e7c9;margin:7px 0 0}.concept{max-width:950px;line-height:1.8;margin:auto}.concept h2{font-size:20px;color:#9bdfff}footer{padding:8px 16px;color:#a5b5c6;font-size:11px}[hidden]{display:none!important}:focus-visible{outline:3px solid #ffd66b;outline-offset:3px}@media(max-width:760px){header{padding:10px 12px;gap:6px}main{padding:0 8px}nav{padding:0 8px 8px}.layout{grid-template-columns:1fr}.stage svg{max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.controls input{min-height:26px}.stat b{font-size:17px}}/* Optional scene enlargement: keep the default whole-scene view. */
 .scene-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 5px;flex-wrap:wrap}.scene-tools button{font-size:13px;padding:5px 10px;border:1px solid #49617a;background:#172433;color:#eaf3fc;border-radius:7px;cursor:pointer}.scene-tools button[aria-pressed=true]{border-color:#75cfff;background:#174b69}.scene-hint{font-size:12px;color:#a9c1d3}.scene-scroll{min-width:0;width:100%;overflow:auto;border-radius:8px;overscroll-behavior-x:contain;scrollbar-color:#587991 #101a28}.scene-scroll.is-expanded svg{width:max(100%,1120px);max-width:none!important;max-height:none!important;height:auto!important;min-height:0!important;flex:none}.scene-scroll:focus-visible,.scene-tools button:focus-visible{outline:2px solid #ffd66b;outline-offset:2px}@media(max-width:760px){.scene-tools button{min-height:36px}.scene-scroll.is-expanded svg{width:max(100%,1120px)}.scene-hint{font-size:12px}.stage{min-width:0}}
 .prediction-check{border-top:1px solid #405268;margin-top:18px;padding-top:4px}.prediction-check details{border:1px solid #49617a;border-radius:8px;padding:10px 12px;background:#132130}.prediction-check summary{cursor:pointer;color:#9bdfff;font-weight:600;min-height:32px}.prediction-check details p{margin:8px 0 0;color:#eaf3fc}.prediction-check summary:focus-visible{outline:2px solid #ffd66b;outline-offset:3px}.stat b{overflow-wrap:anywhere}@media(max-width:760px){nav button{min-height:40px}.buttons button{min-height:40px}.controls input[type=range]{min-height:28px}.concept{overflow-wrap:anywhere}.concept table{font-size:13px}}
+/* Classroom and mobile layout v3 */
+.layout{align-items:start}
+.stage,.stage>section,.scene-scroll,.controls{min-width:0}
+.scene-scroll:not(.is-expanded)>svg{min-height:0!important;width:100%;height:auto;max-width:100%;margin-inline:auto}
+.scene-tools{min-height:32px;margin-bottom:5px}
+.scene-tools button,.lab-fullscreen{min-height:32px;white-space:normal}
+.stat b,.stat small,.controls label,.note,.status{overflow-wrap:anywhere}
+.controls label b{min-width:0;text-align:right}
+.controls input,.controls select{max-width:100%;min-width:0}
+.buttons button{min-width:0;white-space:normal}
+.concept{min-width:0;overflow-wrap:anywhere;overflow-x:auto}
+.lab-jump{display:none}
+@media(min-width:1000px) and (min-height:560px){
+ header{padding:8px 16px;gap:12px}
+ nav{padding-bottom:6px}
+ .layout{grid-template-columns:minmax(0,1fr) clamp(265px,22vw,310px);gap:10px}
+ .stage,.panel{padding:10px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:var(--lab-scene-height,calc(100vh - 230px))!important}
+ .controls{max-height:var(--lab-panel-height,calc(100vh - 105px));overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior-y:contain}
+ .controls label{margin-top:7px}
+ .stat{padding:6px 8px}
+ .stat small{font-size:12px}
+ .stat b{font-size:clamp(15px,1.5vw,22px)}
+}
+@media(min-width:761px) and (max-width:999px){.layout{grid-template-columns:minmax(0,1fr) 255px;gap:8px}.stage,.panel{padding:8px}.scene-scroll:not(.is-expanded)>svg{max-height:none!important}}
+@media(max-width:760px){
+ header{gap:6px;padding:8px 10px}header h1{width:100%;font-size:20px}
+ nav{gap:5px;padding:0 8px 8px}nav button{flex:1 1 135px;min-height:44px;padding:6px 8px;font-size:14px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:8px}
+ .stage,.panel{padding:8px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:none!important}
+ .scene-tools{justify-content:space-between;gap:5px}
+ .scene-tools button,.controls button,.controls select,.lab-fullscreen,.lab-jump{min-height:44px}
+ .scene-tools button{font-size:13px;padding:6px 9px}
+ .controls input[type=range]{min-height:32px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stat b{font-size:17px}
+ .lab-jump{display:inline-flex;align-items:center;justify-content:center}
+ .controls>.lab-jump{margin:0 0 7px}
+ .scene-scroll.is-expanded svg{width:max(100%,960px)}
+}
+@media(max-height:559px){.scene-scroll:not(.is-expanded)>svg{max-height:none!important;min-height:0!important}}
 </style></head><body><header><a href="index.html?unit=07_%EC%9E%90%EA%B8%B0%EC%99%80_%EC%A0%84%EC%9E%90%EA%B8%B0%EC%9C%A0%EB%8F%84#catalogue">← 목록으로 돌아가기</a><h1>자기부상열차 통합실험실</h1></header><nav aria-label="실험 탭"><button id="tablift" aria-selected="true">1. 자기 부상과 높이 제어</button><button id="tabmotor" aria-selected="false">2. 선형 전동기와 추진</button><button id="tabconcept" aria-selected="false">3. 개념과 탐구</button></nav><main><section id="lift" class="layout" ><div class="stage"><svg id="liftSvg" viewBox="0 0 960 500" role="img" aria-label="흡인식 자기부상 EMS"></svg><div class="stats"><div class="stat"><small>레일과 자석의 공극</small><b id="liftStat0"></b></div><div class="stat"><small>위쪽 부상력</small><b id="liftStat1"></b></div><div class="stat"><small>아래쪽 중력</small><b id="liftStat2"></b></div><div class="stat"><small>위쪽 가속도</small><b id="liftStat3"></b></div></div><p id="liftStatus" class="status"></p></div><aside class="panel controls"><strong>흡인식 자기부상 EMS</strong><label for="mode">전류 제어 방식</label><select id="mode"><option value="feedback">자동 피드백 제어</option><option value="fixed">평형점 기준 고정 전류</option></select><label for="mass">차량 질량<b id="massVal"></b></label><input id="mass" type="range" min="800" max="1200" step="100" value="1000"><label for="target">목표 공극<b id="targetVal"></b></label><input id="target" type="range" min="8" max="16" step="1" value="10"><label for="offset">초기 공극 오차<b id="offsetVal"></b></label><input id="offset" type="range" min="-4" max="4" step="1" value="4"><div class="buttons"><button class="primary" id="liftStart">시작 / 재개</button><button id="liftPause">정지</button><button id="liftReset">초기화</button></div><p class="note">공극은 레일과 자석 사이의 거리입니다. 차량이 위로 움직이면 공극이 감소합니다. 초기 오차를 주고 제어 유무를 비교하세요. 3~30 mm 범위를 벗어나려 하면 실험을 종료합니다. 화면 4초가 모델 시간 1초입니다. 전류는 기준 전류 대비 비율로 표시합니다.</p></aside></section><section id="motor" class="layout" hidden><div class="stage"><svg id="motorSvg" viewBox="0 0 960 500" role="img" aria-label="선형 동기 전동기 LSM"></svg><div class="stats"><div class="stat"><small>이동 자기장 속력</small><b id="motorStat0"></b></div><div class="stat"><small>차량 속도</small><b id="motorStat1"></b></div><div class="stat"><small>전자기 추진력 (오른쪽 +)</small><b id="motorStat2"></b></div><div class="stat"><small>차량 위치</small><b id="motorStat3"></b></div></div><p id="motorStatus" class="status"></p></div><aside class="panel controls"><strong>선형 동기 전동기 LSM</strong><label for="trainMass">차량 질량<b id="trainMassVal"></b></label><input id="trainMass" type="range" min="800" max="1200" step="100" value="1000"><label for="freq">이동장 주파수<b id="freqVal"></b></label><input id="freq" type="range" min="1" max="4" step="0.5" value="2"><label for="force">최대 추진력<b id="forceVal"></b></label><input id="force" type="range" min="1000" max="4000" step="500" value="2500"><label for="drag">속도 비례 저항 계수<b id="dragVal"></b></label><input id="drag" type="range" min="0" max="300" step="25" value="100"><div class="buttons"><button class="primary" id="motorStart">시작 / 재개</button><button id="motorPause">정지</button><button id="motorReset">초기화</button></div><p class="note">초기 차량 속도는 이동 자기장 속력과 같고 초기 위상차는 30°입니다. 차량 중심 추적 화면에서 레일의 극성 변화와 위치, 속도를 관찰합니다. 속도 변화에 따라 위상차가 달라지므로 추진력은 음수가 될 수도 있습니다. 8초 동안 진행합니다.</p></aside></section><section id="concept" class="panel concept" hidden><h2>자기부상과 추진은 서로 다른 기능</h2><p>자기부상열차는 자기력을 이용해 차량을 가이드웨이에서 띄우고, 별도의 전자기 추진력을 이용해 이동한다. 부상력과 중력이 같으면 수직 합력이 0이지만 그것만으로 안정한 평형이 보장되지는 않는다. 부상해도 공기 저항은 남는다.</p><h2>흡인식(EMS)과 반발식(EDS)</h2><p>EMS는 전자석이 강자성 레일을 끌어당기는 힘을 이용한다. 공극이 감소하면 고정 전류에서 흡인력이 커지므로 일반적으로 센서와 전류 피드백 제어가 필요하다. 단순한 이상화 모델 F≈KI²/gap²을 사용하며 포화, 누설 자속, 전류 응답 지연은 제외한다. 피드백에서는 목표 공극과 실제 공극의 차이, 수직 속도에 따라 요구 부상력을 정하고 그 힘을 만드는 전류를 계산한다. 전류는 기준값의 0~3배로 제한한다.</p><p>EDS는 차량 자석의 움직임에 의해 가이드웨이에 유도 전류가 생기는 등 전자기적 상호작용을 이용한다. 많은 방식에서 일정 속력 이상에서 부상하며 저속에서 바퀴가 필요하다. 초전도 자석을 사용하는 방식도 있다. 이 실험은 EMS만 정량적으로 계산하며 EDS는 비교 개념이다.</p><h2>선형 전동기</h2><p>회전 전동기의 고정자를 직선으로 펼친 것과 유사한 장치이다. 코일에 시간차를 두고 전류를 공급하면 공간을 따라 이동하는 자기장이 형성된다. 공간 주기 λ와 주파수 f에서 이동장 속력은 vₛ=λf이다. 교육용 동기 전동기 모델에서 추진력 F=Fmax sin[k(vₛt−x)+φ₀], k=2π/λ이며, 차량은 m dv/dt=F−bv에 따라 움직인다. 위상차가 변하면 추진력도 달라진다. 실제 제어기는 동기 상태와 안정성을 유지하기 위해 전류와 주파수를 조절한다.</p><h2>탐구하기</h2><p>① 초기 공극 오차가 0일 때와 4 mm일 때 고정 전류의 안정성을 비교한다. ② 자동 제어를 켜고 공극이 목표값에 가까워지는지 확인한다. ③ 이동장 주파수를 변경하여 동기 속력의 변화를 확인한다. ④ 부상력과 추진력이 각각 어느 방향으로 작용하는지 설명한다.</p><p>이 실험은 개념 학습용 단순화 모델이며 실제 차량 설계, 안전성 또는 제어 시스템의 성능을 예측하지 않는다. 차량의 크기와 단면 공극은 시각적으로 확대되며 두 실험은 서로 독립적이다.</p><aside class="prediction-check" aria-label="개념 확인"><h2>예측하고 확인하기</h2><p>흡인식 자기부상에서 전류가 일정할 때 공극이 줄어들면 흡인력은 어떻게 변할까?</p><details><summary>실험으로 확인한 후 해설 보기</summary><p>커진다. 단순 모델에서 F∝1/gap²이다. 따라서 안정적인 공극 유지에는 피드백 제어가 필요하다.</p></details></aside></section></main><footer>© wisewhisper · 온라인 과학실험실 · 교육·비영리 이용 허용 · 저작권 표시 삭제 및 무단 공개 재배포·상업적 이용 금지</footer><script>(function lab(document,requestAnimationFrame,cancelAnimationFrame){
 "use strict";
 const $=id=>document.getElementById(id),v=id=>Number($(id).value),g=9.81,pi=Math.PI,F="#dceaf5",C="#69d2ff",O="#ffc479",G="#91efb4",P="#c5a8ff",fmt=(x,d=2)=>(Math.abs(x)<.5*10**(-d)?0:x).toFixed(d);
@@ -59,4 +101,49 @@ for(const k of ["lift","motor"]){for(const id of Object.keys(defaults[k]))$(id).
 for(const k of ["lift","motor","concept"])$("tab"+k).onclick=()=>{stop();tab=k;for(const n of ["lift","motor","concept"]){$(n).hidden=n!==k;$("tab"+n).setAttribute("aria-selected",String(n===k));}draw(k);};
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();draw(tab);}});
 reset("lift");reset("motor");return {ems,motor,liftStep,motorStep,lift:()=>L,drive:()=>M};
-})(document,requestAnimationFrame,cancelAnimationFrame);</script><script>(function installSceneZoom(doc){let count=0;for(const svg of doc.querySelectorAll(".stage > svg")){const host=svg.parentElement;if(!host)continue;const tools=doc.createElement("div"),btn=doc.createElement("button"),hint=doc.createElement("span"),wrap=doc.createElement("div");tools.className="scene-tools";btn.type="button";btn.textContent="실험 화면 확대";btn.setAttribute("aria-pressed","false");hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label","실험 화면");host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);tools.append(hint,btn);btn.addEventListener("click",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"전체 화면 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}});count++;}return count;})(document);</script></body></html>
+})(document,requestAnimationFrame,cancelAnimationFrame);</script><script>(function installClassroomLayout(doc,win){
+"use strict";
+const q=(s,el=doc)=>Array.from(el.querySelectorAll(s));
+const make=(label,cls,action)=>{const b=doc.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.addEventListener("click",action);return b;};
+const jump=el=>{if(!el)return;el.setAttribute("tabindex","-1");el.scrollIntoView({block:"start",behavior:"auto"});el.focus({preventScroll:true});};
+const scenes=q(".stage > svg, .stage > section > svg"),entries=[];
+let queued=false;
+const visible=el=>el.getClientRects().length>0;
+const outer=el=>{if(!visible(el))return 0;const s=win.getComputedStyle(el);return el.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0);};
+function fit(){
+ queued=false;
+ for(const {stage,host,wrap,layout} of entries){
+  if(!visible(wrap)||!layout)continue;
+  const y=stage.getBoundingClientRect().top+win.scrollY;
+  const avail=Math.max(220,win.innerHeight-y-12);
+  const chrome=q(":scope > *",stage).filter(el=>el!==host&&el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const nested=host===stage?0:q(":scope > *",host).filter(el=>el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const styles=win.getComputedStyle(stage);
+  const inset=(parseFloat(styles.paddingTop)||0)+(parseFloat(styles.paddingBottom)||0)+(parseFloat(styles.borderTopWidth)||0)+(parseFloat(styles.borderBottomWidth)||0);
+  const h=Math.max(220,Math.floor(avail-chrome-nested-inset-5))+"px",p=Math.floor(avail)+"px";
+  if(wrap.style.getPropertyValue("--lab-scene-height")!==h)wrap.style.setProperty("--lab-scene-height",h);
+  if(layout.style.getPropertyValue("--lab-panel-height")!==p)layout.style.setProperty("--lab-panel-height",p);
+ }
+}
+const schedule=()=>{if(!queued){queued=true;win.requestAnimationFrame(fit);}};
+const ro=typeof win.ResizeObserver==="function"?new win.ResizeObserver(schedule):null;
+const panels=new Map();
+for(const svg of scenes){
+ const host=svg.parentElement,stage=svg.closest(".stage"),layout=stage.closest(".layout"),panel=layout&&layout.querySelector(".controls");if(!host||!stage||!layout)continue;
+ const tools=doc.createElement("div"),hint=doc.createElement("span"),wrap=doc.createElement("div");
+ tools.className="scene-tools";hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";
+ wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label",svg.getAttribute("aria-label")||"실험 화면");
+ const btn=make("실험 화면 확대","",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"맞춤 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}schedule();});btn.setAttribute("aria-pressed","false");
+ host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);
+ if(panel){tools.append(make("조작부 ↓","lab-jump",()=>jump(panel)));if(!panels.has(panel)){panels.set(panel,stage);panel.prepend(make("실험 화면 ↑","lab-jump",()=>jump(stage)));}}
+ tools.append(hint,btn);entries.push({stage,host,wrap,layout});
+ if(ro){ro.observe(tools);for(const el of q(".stats,.status,.stepbox,.note",stage))ro.observe(el);}
+}
+const header=doc.querySelector("header");if(header&&doc.fullscreenEnabled&&doc.documentElement.requestFullscreen){
+ const full=make("⛶ 전체 화면","lab-fullscreen",async()=>{try{if(doc.fullscreenElement)await doc.exitFullscreen();else await doc.documentElement.requestFullscreen();}catch{full.textContent="전체 화면 사용 불가";}});
+ doc.addEventListener("fullscreenchange",()=>{full.textContent=doc.fullscreenElement?"전체 화면 종료":"⛶ 전체 화면";schedule();});header.append(full);
+}
+if(ro){for(const el of q("header,nav"))ro.observe(el);}
+if(typeof win.MutationObserver==="function")new win.MutationObserver(schedule).observe(doc.querySelector("main"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
+win.addEventListener("resize",schedule);schedule();
+})(document,window);</script></body></html>

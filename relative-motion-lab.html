@@ -2,6 +2,48 @@
 /* Optional scene enlargement: keep the default whole-scene view. */
 .scene-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 5px;flex-wrap:wrap}.scene-tools button{font-size:13px;padding:5px 10px;border:1px solid #49617a;background:#172433;color:#eaf3fc;border-radius:7px;cursor:pointer}.scene-tools button[aria-pressed=true]{border-color:#75cfff;background:#174b69}.scene-hint{font-size:12px;color:#a9c1d3}.scene-scroll{min-width:0;width:100%;overflow:auto;border-radius:8px;overscroll-behavior-x:contain;scrollbar-color:#587991 #101a28}.scene-scroll.is-expanded svg{width:max(100%,1120px);max-width:none!important;max-height:none!important;height:auto!important;min-height:0!important;flex:none}.scene-scroll:focus-visible,.scene-tools button:focus-visible{outline:2px solid #ffd66b;outline-offset:2px}@media(max-width:760px){.scene-tools button{min-height:36px}.scene-scroll.is-expanded svg{width:max(100%,1120px)}.scene-hint{font-size:12px}.stage{min-width:0}}
 .prediction-check{border-top:1px solid #405268;margin-top:18px;padding-top:4px}.prediction-check details{border:1px solid #49617a;border-radius:8px;padding:10px 12px;background:#132130}.prediction-check summary{cursor:pointer;color:#9bdfff;font-weight:600;min-height:32px}.prediction-check details p{margin:8px 0 0;color:#eaf3fc}.prediction-check summary:focus-visible{outline:2px solid #ffd66b;outline-offset:3px}.stat b{overflow-wrap:anywhere}@media(max-width:760px){nav button{min-height:40px}.buttons button{min-height:40px}.controls input[type=range]{min-height:28px}.concept{overflow-wrap:anywhere}.concept table{font-size:13px}}
+/* Classroom and mobile layout v3 */
+.layout{align-items:start}
+.stage,.stage>section,.scene-scroll,.controls{min-width:0}
+.scene-scroll:not(.is-expanded)>svg{min-height:0!important;width:100%;height:auto;max-width:100%;margin-inline:auto}
+.scene-tools{min-height:32px;margin-bottom:5px}
+.scene-tools button,.lab-fullscreen{min-height:32px;white-space:normal}
+.stat b,.stat small,.controls label,.note,.status{overflow-wrap:anywhere}
+.controls label b{min-width:0;text-align:right}
+.controls input,.controls select{max-width:100%;min-width:0}
+.buttons button{min-width:0;white-space:normal}
+.concept{min-width:0;overflow-wrap:anywhere;overflow-x:auto}
+.lab-jump{display:none}
+@media(min-width:1000px) and (min-height:560px){
+ header{padding:8px 16px;gap:12px}
+ nav{padding-bottom:6px}
+ .layout{grid-template-columns:minmax(0,1fr) clamp(265px,22vw,310px);gap:10px}
+ .stage,.panel{padding:10px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:var(--lab-scene-height,calc(100vh - 230px))!important}
+ .controls{max-height:var(--lab-panel-height,calc(100vh - 105px));overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior-y:contain}
+ .controls label{margin-top:7px}
+ .stat{padding:6px 8px}
+ .stat small{font-size:12px}
+ .stat b{font-size:clamp(15px,1.5vw,22px)}
+}
+@media(min-width:761px) and (max-width:999px){.layout{grid-template-columns:minmax(0,1fr) 255px;gap:8px}.stage,.panel{padding:8px}.scene-scroll:not(.is-expanded)>svg{max-height:none!important}}
+@media(max-width:760px){
+ header{gap:6px;padding:8px 10px}header h1{width:100%;font-size:20px}
+ nav{gap:5px;padding:0 8px 8px}nav button{flex:1 1 135px;min-height:44px;padding:6px 8px;font-size:14px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:8px}
+ .stage,.panel{padding:8px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:none!important}
+ .scene-tools{justify-content:space-between;gap:5px}
+ .scene-tools button,.controls button,.controls select,.lab-fullscreen,.lab-jump{min-height:44px}
+ .scene-tools button{font-size:13px;padding:6px 9px}
+ .controls input[type=range]{min-height:32px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stat b{font-size:17px}
+ .lab-jump{display:inline-flex;align-items:center;justify-content:center}
+ .controls>.lab-jump{margin:0 0 7px}
+ .scene-scroll.is-expanded svg{width:max(100%,960px)}
+}
+@media(max-height:559px){.scene-scroll:not(.is-expanded)>svg{max-height:none!important;min-height:0!important}}
 </style></head><body><header><a href="index.html?unit=01_%EC%9A%B4%EB%8F%99%EA%B3%BC_%ED%9E%98#catalogue">← 목록으로 돌아가기</a><h1>상대 운동 통합실험실</h1></header><nav aria-label="실험 탭"><button id="tabcar" aria-selected="true">1. 자동차의 상대 운동</button><button id="tabtrain" aria-selected="false">2. 열차 안의 물체 운동</button><button id="tabboat" aria-selected="false">3. 강을 건너는 배</button><button id="tabconcept" aria-selected="false">4. 개념과 탐구</button></nav><main><section id="car" class="layout" ><div class="stage"><svg id="carSvg" viewBox="0 0 960 500" role="img" aria-label="자동차의 상대 운동"></svg><div class="stats"><div class="stat"><small>지면 기준 A 속도</small><b id="carStat0"></b></div><div class="stat"><small>지면 기준 B 속도</small><b id="carStat1"></b></div><div class="stat"><small>A 기준 B의 상대 속도</small><b id="carStat2"></b></div><div class="stat"><small>A에서 B까지 상대 위치</small><b id="carStat3"></b></div></div><p class="status" id="carStatus"></p></div><aside class="panel controls"><strong>자동차의 상대 운동</strong><label for="va">자동차 A 속도<b id="vaVal"></b></label><input id="va" type="range" min="-25" max="25" step="1" value="15"><label for="vb">자동차 B 속도<b id="vbVal"></b></label><input id="vb" type="range" min="-25" max="25" step="1" value="-10"><div class="buttons"><button class="primary" id="carStart">시작 / 재개</button><button id="carPause">정지</button><button id="carReset">초기화</button></div><div class="buttons"><button id="same">같은 속도</button><button id="opposite">반대 방향</button></div><p class="note">오른쪽이 양의 방향. A와 B의 처음 위치는 각각 −50 m, +50 m입니다. 서로 다른 차로에서 8초 동안 등속 운동합니다. 조건을 변경하면 실험이 처음으로 돌아갑니다. 차량의 물리적 크기는 축척과 다릅니다.</p></aside></section><section id="train" class="layout" hidden><div class="stage"><svg id="trainSvg" viewBox="0 0 960 500" role="img" aria-label="열차와 공의 운동"></svg><div class="stats"><div class="stat"><small>지면 기준 공의 수평 속도</small><b id="trainStat0"></b></div><div class="stat"><small>열차 기준 공의 수평 속도</small><b id="trainStat1"></b></div><div class="stat"><small>공의 수직 속도 (위 +)</small><b id="trainStat2"></b></div><div class="stat"><small>같은 높이로 돌아오는 시간</small><b id="trainStat3"></b></div></div><p class="status" id="trainStatus"></p></div><aside class="panel controls"><strong>열차와 공의 운동</strong><label for="trainV">열차 속도<b id="trainVVal"></b></label><input id="trainV" type="range" min="-20" max="20" step="1" value="12"><label for="throwV">공의 처음 수직 속도<b id="throwVVal"></b></label><input id="throwV" type="range" min="5" max="15" step="0.5" value="10"><div class="buttons"><button class="primary" id="trainStart">시작 / 재개</button><button id="trainPause">정지</button><button id="trainReset">초기화</button></div><p class="note">열차는 등속 운동하고 공기 저항은 무시합니다. g=9.8 m/s². 공을 열차 안에서 수직으로 던져 출발 높이로 돌아오는 순간 종료합니다. 관찰을 위해 0.65배속 재생하며 시간과 속도는 실제 물리량을 표시합니다.</p></aside></section><section id="boat" class="layout" hidden><div class="stage"><svg id="boatSvg" viewBox="0 0 960 500" role="img" aria-label="강을 건너는 배"></svg><div class="stats"><div class="stat"><small>지면 기준 x 속도</small><b id="boatStat0"></b></div><div class="stat"><small>지면 기준 y 속도</small><b id="boatStat1"></b></div><div class="stat"><small>강을 건너는 시간</small><b id="boatStat2"></b></div><div class="stat"><small>예상 도착점의 x 변위</small><b id="boatStat3"></b></div></div><p class="status" id="boatStatus"></p></div><aside class="panel controls"><strong>강을 건너는 배</strong><label for="current">강물 속도<b id="currentVal"></b></label><input id="current" type="range" min="-4" max="4" step="0.25" value="2"><label for="boatV">물에 대한 배의 속력<b id="boatVVal"></b></label><input id="boatV" type="range" min="2" max="8" step="0.25" value="4"><label for="heading">배의 방향 (강 건너는 방향 기준)<b id="headingVal"></b></label><input id="heading" type="range" min="-60" max="60" step="1" value="0"><label for="width">강폭<b id="widthVal"></b></label><input id="width" type="range" min="60" max="150" step="10" value="80"><div class="buttons"><button class="primary" id="boatStart">시작 / 재개</button><button id="boatPause">정지</button><button id="boatReset">초기화</button></div><p class="note" id="boatHint"></p><p class="note">강물은 오른쪽이 양, 위쪽이 강 건너는 방향입니다. 배의 방향은 위쪽에서 오른쪽으로 기울면 양(+)입니다. 유속과 물에 대한 배의 속력은 일정합니다. 5배속으로 재생합니다. 가로·세로 축척은 다릅니다.</p></aside></section><section id="concept" class="panel concept" hidden><h2>기준계에 따라 달라지는 운동</h2><p>기준계는 물체의 위치와 운동을 측정하는 좌표계이다. 지면에 대한 A의 속도를 vₐ, 지면에 대한 B의 속도를 vᵦ라고 하면 A에서 관찰한 B의 상대 속도는 vᵦ−vₐ이다. 등속으로 이동하는 기준계 사이에서는 고전역학의 갈릴레이 변환 x′=x−xₐ, v′=v−vₐ를 적용한다.</p><h2>자동차</h2><p>두 자동차가 같은 속도로 움직이면 상대 속도는 0이지만 지면에 대해서는 움직일 수 있다. 반대 방향이면 상대 속력은 각 속력의 합이다. 상대 위치의 부호와 상대 속도의 부호는 서로 다른 물리량이다.</p><h2>등속 열차</h2><p>지면에서 보면 공은 수평 속도 u를 가지고 포물선 운동을 한다. 열차 안에서 보면 수평 속도는 0이며 수직 운동을 한다. 두 기준계에서 수직 가속도는 모두 −g이고 공은 같은 순간에 출발 높이로 돌아온다. 열차가 가속하거나 공기 저항이 큰 경우에는 결과가 달라질 수 있다.</p><h2>강을 건너는 배</h2><p>강의 흐름을 x, 건너는 방향을 y로 두면 vₓ=c+s sinθ, vᵧ=s cosθ이다. 강폭 W를 건너는 시간 T=W/vᵧ, 도착점의 변위 Δx=vₓT이다. 정면 도착 조건은 c+s sinθ=0이며 유한한 시간에 건너려면 |c|&lt;s가 필요하다. 최단 시간으로 건너려면 배가 물에 대해 강둑에 수직으로 향해야 한다.</p><h2>탐구하기</h2><p>① 자동차의 상대 속도가 0인 조건과 만나는 조건을 비교한다. ② 열차의 속도를 바꾸어도 공이 출발 높이로 돌아오는 시간은 같은지 확인한다. ③ 배의 방향을 바꿔 정면 도착과 최단 시간 도착을 비교한다. ④ 관찰자에 따라 달라지는 물리량과 변하지 않는 물리량을 설명한다.</p><aside class="prediction-check" aria-label="개념 확인"><h2>예측하고 확인하기</h2><p>지면 기준으로 동쪽으로 각각 20 m/s, 15 m/s로 움직이는 A와 B 중 A가 본 B의 속도는?</p><details><summary>실험으로 확인한 후 해설 보기</summary><p>동쪽을 양으로 두면 15−20=−5 m/s, 즉 서쪽으로 5 m/s이다.</p></details></aside></section></main><footer>© wisewhisper · 온라인 과학실험실 · 교육·비영리 이용 허용 · 저작권 표시 삭제 및 무단 공개 재배포·상업적 이용 금지</footer><script>(function lab(document,requestAnimationFrame,cancelAnimationFrame){
 "use strict";
 const $=id=>document.getElementById(id),v=id=>Number($(id).value),g=9.8,C="#69d2ff",O="#ffc479",G="#91efb4",F="#cddfee",P="#bba5ff",fmt=(n,d=2)=>(Math.abs(n)<.5*10**(-d)?0:n).toFixed(d);
@@ -67,4 +109,49 @@ $("same").onclick=()=>{$("va").value=15;$("vb").value=15;reset("car");};$("oppos
 for(const k of ["car","train","boat","concept"])$("tab"+k).onclick=()=>switchTab(k);
 draw("car");draw("train");draw("boat");
 return {carModel,trainModel,boatModel,times,duration};
-})(document,requestAnimationFrame,cancelAnimationFrame);</script><script>(function installSceneZoom(doc){let count=0;for(const svg of doc.querySelectorAll(".stage > svg")){const host=svg.parentElement;if(!host)continue;const tools=doc.createElement("div"),btn=doc.createElement("button"),hint=doc.createElement("span"),wrap=doc.createElement("div");tools.className="scene-tools";btn.type="button";btn.textContent="실험 화면 확대";btn.setAttribute("aria-pressed","false");hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label","실험 화면");host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);tools.append(hint,btn);btn.addEventListener("click",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"전체 화면 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}});count++;}return count;})(document);</script></body></html>
+})(document,requestAnimationFrame,cancelAnimationFrame);</script><script>(function installClassroomLayout(doc,win){
+"use strict";
+const q=(s,el=doc)=>Array.from(el.querySelectorAll(s));
+const make=(label,cls,action)=>{const b=doc.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.addEventListener("click",action);return b;};
+const jump=el=>{if(!el)return;el.setAttribute("tabindex","-1");el.scrollIntoView({block:"start",behavior:"auto"});el.focus({preventScroll:true});};
+const scenes=q(".stage > svg, .stage > section > svg"),entries=[];
+let queued=false;
+const visible=el=>el.getClientRects().length>0;
+const outer=el=>{if(!visible(el))return 0;const s=win.getComputedStyle(el);return el.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0);};
+function fit(){
+ queued=false;
+ for(const {stage,host,wrap,layout} of entries){
+  if(!visible(wrap)||!layout)continue;
+  const y=stage.getBoundingClientRect().top+win.scrollY;
+  const avail=Math.max(220,win.innerHeight-y-12);
+  const chrome=q(":scope > *",stage).filter(el=>el!==host&&el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const nested=host===stage?0:q(":scope > *",host).filter(el=>el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const styles=win.getComputedStyle(stage);
+  const inset=(parseFloat(styles.paddingTop)||0)+(parseFloat(styles.paddingBottom)||0)+(parseFloat(styles.borderTopWidth)||0)+(parseFloat(styles.borderBottomWidth)||0);
+  const h=Math.max(220,Math.floor(avail-chrome-nested-inset-5))+"px",p=Math.floor(avail)+"px";
+  if(wrap.style.getPropertyValue("--lab-scene-height")!==h)wrap.style.setProperty("--lab-scene-height",h);
+  if(layout.style.getPropertyValue("--lab-panel-height")!==p)layout.style.setProperty("--lab-panel-height",p);
+ }
+}
+const schedule=()=>{if(!queued){queued=true;win.requestAnimationFrame(fit);}};
+const ro=typeof win.ResizeObserver==="function"?new win.ResizeObserver(schedule):null;
+const panels=new Map();
+for(const svg of scenes){
+ const host=svg.parentElement,stage=svg.closest(".stage"),layout=stage.closest(".layout"),panel=layout&&layout.querySelector(".controls");if(!host||!stage||!layout)continue;
+ const tools=doc.createElement("div"),hint=doc.createElement("span"),wrap=doc.createElement("div");
+ tools.className="scene-tools";hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";
+ wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label",svg.getAttribute("aria-label")||"실험 화면");
+ const btn=make("실험 화면 확대","",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"맞춤 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}schedule();});btn.setAttribute("aria-pressed","false");
+ host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);
+ if(panel){tools.append(make("조작부 ↓","lab-jump",()=>jump(panel)));if(!panels.has(panel)){panels.set(panel,stage);panel.prepend(make("실험 화면 ↑","lab-jump",()=>jump(stage)));}}
+ tools.append(hint,btn);entries.push({stage,host,wrap,layout});
+ if(ro){ro.observe(tools);for(const el of q(".stats,.status,.stepbox,.note",stage))ro.observe(el);}
+}
+const header=doc.querySelector("header");if(header&&doc.fullscreenEnabled&&doc.documentElement.requestFullscreen){
+ const full=make("⛶ 전체 화면","lab-fullscreen",async()=>{try{if(doc.fullscreenElement)await doc.exitFullscreen();else await doc.documentElement.requestFullscreen();}catch{full.textContent="전체 화면 사용 불가";}});
+ doc.addEventListener("fullscreenchange",()=>{full.textContent=doc.fullscreenElement?"전체 화면 종료":"⛶ 전체 화면";schedule();});header.append(full);
+}
+if(ro){for(const el of q("header,nav"))ro.observe(el);}
+if(typeof win.MutationObserver==="function")new win.MutationObserver(schedule).observe(doc.querySelector("main"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
+win.addEventListener("resize",schedule);schedule();
+})(document,window);</script></body></html>

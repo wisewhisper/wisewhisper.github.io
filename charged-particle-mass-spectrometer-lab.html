@@ -1,6 +1,48 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>하전 입자와 질량 분석기 통합실험실</title><style>*{box-sizing:border-box}body{margin:0;background:#05080d;color:#eaf3fc;font-family:system-ui,sans-serif}header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px}h1{font-size:clamp(19px,2.1vw,27px);margin:0}a{color:#9ddcff}nav{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 8px}button,input,select{font:inherit}button,select{background:#172433;color:#eaf3fc;border:1px solid #49617a;border-radius:8px;padding:8px 11px}button{cursor:pointer}button[aria-selected=true],button.primary{background:#174b69;border-color:#75cfff}button:disabled{opacity:.42;cursor:default}main{padding:0 16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:12px;align-items:start}.stage,.panel{min-width:0;background:#0d1520;border:1px solid #293b50;border-radius:12px;padding:10px}.stage svg{display:block;width:100%;height:auto;max-height:calc(100vh - 245px);background:#080e18;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}.stat{padding:8px;background:#132130;border-radius:7px;min-width:0}.stat small{display:block;color:#afc5d8;font-size:12px}.stat b{font-size:clamp(14px,1.5vw,20px);overflow-wrap:anywhere}.controls label{display:flex;justify-content:space-between;gap:4px;font-size:14px;margin:10px 0 3px}.controls input{width:100%;accent-color:#62c8ff}.controls select{width:100%}.buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.buttons button{flex:1;white-space:nowrap}.note{font-size:13px;color:#b8cddd;line-height:1.45;margin:7px 0}.status{font-size:14px;color:#a2e7c9;margin:7px 0;min-height:20px}.concept{max-width:950px;line-height:1.8;margin:auto}.concept h2{font-size:20px;color:#9bdfff}footer{padding:8px 16px;color:#a5b5c6;font-size:11px}[hidden]{display:none!important}:focus-visible{outline:3px solid #ffd66b;outline-offset:3px}@media(max-width:760px){header{padding:10px 12px;gap:6px}main{padding:0 8px}nav{padding:0 8px 8px}.layout{grid-template-columns:1fr}.stage svg{max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.controls input{min-height:26px}.stat b{font-size:17px}}/* Optional scene enlargement: keep the default whole-scene view. */
 .scene-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 5px;flex-wrap:wrap}.scene-tools button{font-size:13px;padding:5px 10px;border:1px solid #49617a;background:#172433;color:#eaf3fc;border-radius:7px;cursor:pointer}.scene-tools button[aria-pressed=true]{border-color:#75cfff;background:#174b69}.scene-hint{font-size:12px;color:#a9c1d3}.scene-scroll{min-width:0;width:100%;overflow:auto;border-radius:8px;overscroll-behavior-x:contain;scrollbar-color:#587991 #101a28}.scene-scroll.is-expanded svg{width:max(100%,1120px);max-width:none!important;max-height:none!important;height:auto!important;min-height:0!important;flex:none}.scene-scroll:focus-visible,.scene-tools button:focus-visible{outline:2px solid #ffd66b;outline-offset:2px}@media(max-width:760px){.scene-tools button{min-height:36px}.scene-scroll.is-expanded svg{width:max(100%,1120px)}.scene-hint{font-size:12px}.stage{min-width:0}}
 .prediction-check{border-top:1px solid #405268;margin-top:18px;padding-top:4px}.prediction-check details{border:1px solid #49617a;border-radius:8px;padding:10px 12px;background:#132130}.prediction-check summary{cursor:pointer;color:#9bdfff;font-weight:600;min-height:32px}.prediction-check details p{margin:8px 0 0;color:#eaf3fc}.prediction-check summary:focus-visible{outline:2px solid #ffd66b;outline-offset:3px}.stat b{overflow-wrap:anywhere}@media(max-width:760px){nav button{min-height:40px}.buttons button{min-height:40px}.controls input[type=range]{min-height:28px}.concept{overflow-wrap:anywhere}.concept table{font-size:13px}}
+/* Classroom and mobile layout v3 */
+.layout{align-items:start}
+.stage,.stage>section,.scene-scroll,.controls{min-width:0}
+.scene-scroll:not(.is-expanded)>svg{min-height:0!important;width:100%;height:auto;max-width:100%;margin-inline:auto}
+.scene-tools{min-height:32px;margin-bottom:5px}
+.scene-tools button,.lab-fullscreen{min-height:32px;white-space:normal}
+.stat b,.stat small,.controls label,.note,.status{overflow-wrap:anywhere}
+.controls label b{min-width:0;text-align:right}
+.controls input,.controls select{max-width:100%;min-width:0}
+.buttons button{min-width:0;white-space:normal}
+.concept{min-width:0;overflow-wrap:anywhere;overflow-x:auto}
+.lab-jump{display:none}
+@media(min-width:1000px) and (min-height:560px){
+ header{padding:8px 16px;gap:12px}
+ nav{padding-bottom:6px}
+ .layout{grid-template-columns:minmax(0,1fr) clamp(265px,22vw,310px);gap:10px}
+ .stage,.panel{padding:10px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:var(--lab-scene-height,calc(100vh - 230px))!important}
+ .controls{max-height:var(--lab-panel-height,calc(100vh - 105px));overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior-y:contain}
+ .controls label{margin-top:7px}
+ .stat{padding:6px 8px}
+ .stat small{font-size:12px}
+ .stat b{font-size:clamp(15px,1.5vw,22px)}
+}
+@media(min-width:761px) and (max-width:999px){.layout{grid-template-columns:minmax(0,1fr) 255px;gap:8px}.stage,.panel{padding:8px}.scene-scroll:not(.is-expanded)>svg{max-height:none!important}}
+@media(max-width:760px){
+ header{gap:6px;padding:8px 10px}header h1{width:100%;font-size:20px}
+ nav{gap:5px;padding:0 8px 8px}nav button{flex:1 1 135px;min-height:44px;padding:6px 8px;font-size:14px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:8px}
+ .stage,.panel{padding:8px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:none!important}
+ .scene-tools{justify-content:space-between;gap:5px}
+ .scene-tools button,.controls button,.controls select,.lab-fullscreen,.lab-jump{min-height:44px}
+ .scene-tools button{font-size:13px;padding:6px 9px}
+ .controls input[type=range]{min-height:32px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stat b{font-size:17px}
+ .lab-jump{display:inline-flex;align-items:center;justify-content:center}
+ .controls>.lab-jump{margin:0 0 7px}
+ .scene-scroll.is-expanded svg{width:max(100%,960px)}
+}
+@media(max-height:559px){.scene-scroll:not(.is-expanded)>svg{max-height:none!important;min-height:0!important}}
 </style></head><body><header><a href="index.html?unit=07_%EC%9E%90%EA%B8%B0%EC%99%80_%EC%A0%84%EC%9E%90%EA%B8%B0%EC%9C%A0%EB%8F%84#catalogue">← 목록으로 돌아가기</a><h1>하전 입자와 질량 분석기 통합실험실</h1></header><nav aria-label="실험 탭"><button id="taborbit" aria-selected="true">1. 자기장 속 원운동</button><button id="tabselector" aria-selected="false">2. 속도 선택기</button><button id="tabmass" aria-selected="false">3. 질량 분석기</button><button id="tabconcept" aria-selected="false">4. 개념과 탐구</button></nav><main><section id="orbit" class="layout" ><div class="stage"><svg id="orbitSvg" viewBox="0 0 960 500" role="img" aria-label="로런츠 힘과 원운동"></svg><div class="stats"><div class="stat"><small>회전 반지름</small><b id="orbitStat0"></b></div><div class="stat"><small>실제 주기</small><b id="orbitStat1"></b></div><div class="stat"><small>자기력 크기</small><b id="orbitStat2"></b></div><div class="stat"><small>회전 방향</small><b id="orbitStat3"></b></div></div><p id="orbitStatus" class="status"></p></div><aside class="panel controls"><strong>로런츠 힘과 원운동</strong><label for="om">입자 질량<b id="omVal"></b></label><input id="om" type="range" min="10" max="40" step="1" value="20"><label for="ov">입자 속력<b id="ovVal"></b></label><input id="ov" type="range" min="2" max="8" step="0.5" value="5"><label for="ob">자기장 세기<b id="obVal"></b></label><input id="ob" type="range" min="0.1" max="0.8" step="0.05" value="0.3"><label for="odir">자기장 방향</label><select id="odir"><option value="1">⊙ 화면 밖</option><option value="-1">⊗ 화면 안</option></select><label for="oq">전하량</label><select id="oq"><option value="1">+e</option><option value="-1">−e</option><option value="2">+2e</option><option value="-2">−2e</option></select><label for="orbitScale">궤도 표시 축척</label><select id="orbitScale"><option value="auto">자동 확대 (방향 관찰)</option><option value="fixed">고정 축척 (반지름 비교)</option></select><div class="buttons"><button class="primary" id="orbitStart">시작 / 재개</button><button id="orbitPause">정지</button><button id="orbitReset">초기화</button></div><p class="note">입자 속도는 자기장에 수직입니다. 한 바퀴를 6초로 느리게 표현하며 실제 시간은 μs 단위입니다. 화살표 길이는 방향 관찰용입니다.</p></aside></section><section id="selector" class="layout" hidden><div class="stage"><svg id="selectorSvg" viewBox="0 0 960 500" role="img" aria-label="전기장과 자기장 속 양이온"></svg><div class="stats"><div class="stat"><small>전기장 세기</small><b id="selectorStat0"></b></div><div class="stat"><small>선택 속력 E/B</small><b id="selectorStat1"></b></div><div class="stat"><small>예상 종료 y (아래 +)</small><b id="selectorStat2"></b></div><div class="stat"><small>슬릿 통과 여부</small><b id="selectorStat3"></b></div></div><p id="selectorStatus" class="status"></p></div><aside class="panel controls"><strong>전기장과 자기장 속 양이온</strong><label for="sv">입사 속력<b id="svVal"></b></label><input id="sv" type="range" min="2" max="8" step="0.5" value="5"><label for="su">선택 속력 E/B<b id="suVal"></b></label><input id="su" type="range" min="4" max="6" step="0.5" value="5"><div class="buttons"><button id="matchSpeed">입사 속력을 E/B에 맞추기</button></div><div class="buttons"><button class="primary" id="selectorStart">시작 / 재개</button><button id="selectorPause">정지</button><button id="selectorReset">초기화</button></div><p class="note">전기장은 위쪽, 자기장은 화면 밖입니다. 양이온은 오른쪽으로 입사합니다. 전기력과 자기력을 모두 적용한 정확한 해를 이용하며 출구 슬릿 또는 판에 닿으면 종료합니다. 5초는 표시용 재생 시간입니다.</p></aside></section><section id="mass" class="layout" hidden><div class="stage"><svg id="massSvg" viewBox="0 0 960 500" role="img" aria-label="동위원소 분리 모형"></svg><div class="stats"><div class="stat"><small>이온 1 반지름</small><b id="massStat0"></b></div><div class="stat"><small>이온 2 반지름</small><b id="massStat1"></b></div><div class="stat"><small>예상 검출점 간격</small><b id="massStat2"></b></div><div class="stat"><small>검출 상태</small><b id="massStat3"></b></div></div><p id="massStatus" class="status"></p></div><aside class="panel controls"><strong>동위원소 분리 모형</strong><label for="m1">이온 1 질량<b id="m1Val"></b></label><input id="m1" type="range" min="10" max="40" step="1" value="20"><label for="m2">이온 2 질량<b id="m2Val"></b></label><input id="m2" type="range" min="10" max="40" step="1" value="22"><label for="mv">선택된 공통 속력<b id="mvVal"></b></label><input id="mv" type="range" min="2" max="8" step="0.5" value="5"><label for="mb">분석 자기장 세기<b id="mbVal"></b></label><input id="mb" type="range" min="0.1" max="0.8" step="0.05" value="0.3"><label for="mq">두 이온의 공통 전하량</label><select id="mq"><option value="1">+e</option><option value="2">+2e</option></select><div class="buttons"><button class="primary" id="massStart">시작 / 재개</button><button id="massPause">정지</button><button id="massReset">초기화</button></div><p class="note">속도 선택기를 통과한 두 양이온이 자기장에 수직으로 입사한다고 가정합니다. 반원 후 검출판에 도달합니다. 질량이 같으면 검출점이 겹칩니다. 7초는 표시용 재생 시간입니다.</p></aside></section><section id="concept" class="panel concept" hidden><h2>자기장 속 하전 입자의 운동</h2><p>로런츠 힘은 F=q(E+v×B)이다. 전기장이 없고 속도가 자기장에 수직이면 자기력은 속도에 수직인 구심력이다. |F|=|q|vB, r=mv/(|q|B), T=2πm/(|q|B). 자기력은 일을 하지 않으므로 속력과 운동에너지는 일정하다. 양전하와 음전하는 반대 방향으로 휘어진다.</p><h2>속도 선택기</h2><p>전기장과 자기장이 서로 수직이고 입사 속도가 두 장에 수직인 경우, 두 힘이 반대가 되도록 배치하면 qE=qvB에서 v=E/B인 입자가 직진한다. 이 실험에서는 위쪽 전기장, 화면 밖 자기장, 오른쪽 입사를 사용한다. 슬릿의 폭이 유한하여 선택 속력과 조금 다른 입자도 통과할 수 있다. E/B에 맞지 않는 입자의 운동은 두 힘을 함께 고려해 계산한다.</p><h2>질량 분석기</h2><p>같은 속력과 전하량을 가진 양이온이 균일한 분석 자기장으로 들어가면 r=mv/(|q|B)에 따라 질량이 큰 이온의 궤도 반지름이 더 크다. 반원 궤적의 검출점은 입사점에서 d=2r 떨어져 있다. 질량은 m=|q|Bd/(2v)로 추론할 수 있다. 실제 질량 분석기는 질량 대 전하량(m/z)을 구분하며, 전하량이 다르면 질량만으로 검출 위치를 해석할 수 없다.</p><h2>탐구하기</h2><p>① 전하 부호와 자기장 방향을 각각 바꾸고 회전 방향을 비교한다. ② 속력을 2배로 하면 반지름과 주기가 각각 어떻게 변하는지 확인한다. ③ 속도 선택기에서 입사 속력이 E/B보다 크거나 작을 때 휘어지는 방향을 관찰한다. ④ 같은 전하량의 20 u와 22 u 이온의 검출 위치를 비교한다.</p><p>비상대론적 입자, 균일하고 정적인 장, 점입자, 충돌·공간전하 무시를 가정한 교육용 모형이다. 실제 장비의 전기장 경계 효과나 검출기 분해능은 고려하지 않는다. u는 원자 질량 단위, fN은 10⁻¹⁵ N이다. 화면의 물체와 시간은 관찰용으로 확대된다.</p><aside class="prediction-check" aria-label="개념 확인"><h2>예측하고 확인하기</h2><p>균일한 자기장에 수직으로 입사하는 같은 입자의 속력을 2배로 늘리면 반지름과 주기는?</p><details><summary>실험으로 확인한 후 해설 보기</summary><p>반지름은 2배, 주기는 일정하다. r=mv/(|q|B), T=2πm/(|q|B)이다.</p></details></aside></section></main><footer>© wisewhisper · 온라인 과학실험실 · 교육·비영리 이용 허용 · 저작권 표시 삭제 및 무단 공개 재배포·상업적 이용 금지</footer><script>(function lab(document,requestAnimationFrame,cancelAnimationFrame){
 "use strict";
 const $=id=>document.getElementById(id),v=id=>Number($(id).value),amu=1.66053906660e-27,e=1.602176634e-19,pi=Math.PI,F="#dceaf5",C="#69d2ff",O="#ffc479",G="#91efb4",P="#c5a8ff",fmt=(n,d=2)=>(Math.abs(n)<.5*10**(-d)?0:n).toFixed(d);
@@ -70,4 +112,49 @@ for(const k of ["orbit","selector","mass","concept"])$("tab"+k).onclick=()=>{sto
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();draw(tab);}});
 for(const k of Object.keys(defaults))draw(k);
 return {orbit,point,crossed,selector,iso,times,specs};
-})(document,requestAnimationFrame,cancelAnimationFrame);</script><script>(function installSceneZoom(doc){let count=0;for(const svg of doc.querySelectorAll(".stage > svg")){const host=svg.parentElement;if(!host)continue;const tools=doc.createElement("div"),btn=doc.createElement("button"),hint=doc.createElement("span"),wrap=doc.createElement("div");tools.className="scene-tools";btn.type="button";btn.textContent="실험 화면 확대";btn.setAttribute("aria-pressed","false");hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label","실험 화면");host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);tools.append(hint,btn);btn.addEventListener("click",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"전체 화면 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}});count++;}return count;})(document);</script></body></html>
+})(document,requestAnimationFrame,cancelAnimationFrame);</script><script>(function installClassroomLayout(doc,win){
+"use strict";
+const q=(s,el=doc)=>Array.from(el.querySelectorAll(s));
+const make=(label,cls,action)=>{const b=doc.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.addEventListener("click",action);return b;};
+const jump=el=>{if(!el)return;el.setAttribute("tabindex","-1");el.scrollIntoView({block:"start",behavior:"auto"});el.focus({preventScroll:true});};
+const scenes=q(".stage > svg, .stage > section > svg"),entries=[];
+let queued=false;
+const visible=el=>el.getClientRects().length>0;
+const outer=el=>{if(!visible(el))return 0;const s=win.getComputedStyle(el);return el.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0);};
+function fit(){
+ queued=false;
+ for(const {stage,host,wrap,layout} of entries){
+  if(!visible(wrap)||!layout)continue;
+  const y=stage.getBoundingClientRect().top+win.scrollY;
+  const avail=Math.max(220,win.innerHeight-y-12);
+  const chrome=q(":scope > *",stage).filter(el=>el!==host&&el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const nested=host===stage?0:q(":scope > *",host).filter(el=>el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const styles=win.getComputedStyle(stage);
+  const inset=(parseFloat(styles.paddingTop)||0)+(parseFloat(styles.paddingBottom)||0)+(parseFloat(styles.borderTopWidth)||0)+(parseFloat(styles.borderBottomWidth)||0);
+  const h=Math.max(220,Math.floor(avail-chrome-nested-inset-5))+"px",p=Math.floor(avail)+"px";
+  if(wrap.style.getPropertyValue("--lab-scene-height")!==h)wrap.style.setProperty("--lab-scene-height",h);
+  if(layout.style.getPropertyValue("--lab-panel-height")!==p)layout.style.setProperty("--lab-panel-height",p);
+ }
+}
+const schedule=()=>{if(!queued){queued=true;win.requestAnimationFrame(fit);}};
+const ro=typeof win.ResizeObserver==="function"?new win.ResizeObserver(schedule):null;
+const panels=new Map();
+for(const svg of scenes){
+ const host=svg.parentElement,stage=svg.closest(".stage"),layout=stage.closest(".layout"),panel=layout&&layout.querySelector(".controls");if(!host||!stage||!layout)continue;
+ const tools=doc.createElement("div"),hint=doc.createElement("span"),wrap=doc.createElement("div");
+ tools.className="scene-tools";hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";
+ wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label",svg.getAttribute("aria-label")||"실험 화면");
+ const btn=make("실험 화면 확대","",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"맞춤 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}schedule();});btn.setAttribute("aria-pressed","false");
+ host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);
+ if(panel){tools.append(make("조작부 ↓","lab-jump",()=>jump(panel)));if(!panels.has(panel)){panels.set(panel,stage);panel.prepend(make("실험 화면 ↑","lab-jump",()=>jump(stage)));}}
+ tools.append(hint,btn);entries.push({stage,host,wrap,layout});
+ if(ro){ro.observe(tools);for(const el of q(".stats,.status,.stepbox,.note",stage))ro.observe(el);}
+}
+const header=doc.querySelector("header");if(header&&doc.fullscreenEnabled&&doc.documentElement.requestFullscreen){
+ const full=make("⛶ 전체 화면","lab-fullscreen",async()=>{try{if(doc.fullscreenElement)await doc.exitFullscreen();else await doc.documentElement.requestFullscreen();}catch{full.textContent="전체 화면 사용 불가";}});
+ doc.addEventListener("fullscreenchange",()=>{full.textContent=doc.fullscreenElement?"전체 화면 종료":"⛶ 전체 화면";schedule();});header.append(full);
+}
+if(ro){for(const el of q("header,nav"))ro.observe(el);}
+if(typeof win.MutationObserver==="function")new win.MutationObserver(schedule).observe(doc.querySelector("main"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
+win.addEventListener("resize",schedule);schedule();
+})(document,window);</script></body></html>

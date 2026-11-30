@@ -1,6 +1,48 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>교류와 RLC 공명 통합실험실</title><style>*{box-sizing:border-box}body{margin:0;background:#05080d;color:#eaf3fc;font-family:system-ui,sans-serif}header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 16px}h1{font-size:clamp(19px,2.1vw,27px);margin:0}a{color:#9ddcff}nav{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 8px}button,input,select{font:inherit}button,select{background:#172433;color:#eaf3fc;border:1px solid #49617a;border-radius:8px;padding:8px 11px}button{cursor:pointer}button[aria-selected=true],button.primary{background:#174b69;border-color:#75cfff}button:disabled{opacity:.42;cursor:default}main{padding:0 16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:12px;align-items:start}.stage,.panel{min-width:0;background:#0d1520;border:1px solid #293b50;border-radius:12px;padding:10px}.stage svg{display:block;width:100%;height:auto;max-height:calc(100vh - 250px);background:#080e18;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:6px;margin-top:8px}.stat{padding:7px;background:#132130;border-radius:7px;min-width:0}.stat small{display:block;color:#afc5d8;font-size:12px}.stat b{font-size:clamp(14px,1.5vw,19px);overflow-wrap:anywhere}.controls label{display:flex;justify-content:space-between;gap:4px;font-size:14px;margin:8px 0 3px}.controls input{width:100%;accent-color:#62c8ff}.controls select{width:100%}.buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.buttons button{flex:1;white-space:nowrap}.note{font-size:13px;color:#b8cddd;line-height:1.45;margin:7px 0}.status{font-size:13px;color:#a2e7c9;margin:7px 0 0;min-height:20px}.concept{max-width:950px;line-height:1.8;margin:auto}.concept h2{font-size:20px;color:#9bdfff}footer{padding:8px 16px;color:#a5b5c6;font-size:11px}[hidden]{display:none!important}:focus-visible{outline:3px solid #ffd66b;outline-offset:3px}@media(max-width:760px){header{padding:10px 12px;gap:6px}main{padding:0 8px}nav{padding:0 8px 8px}.layout{grid-template-columns:1fr}.stage svg{max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.controls input{min-height:26px}.stat b{font-size:17px}}/* Optional scene enlargement: keep the default whole-scene view. */
 .scene-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 5px;flex-wrap:wrap}.scene-tools button{font-size:13px;padding:5px 10px;border:1px solid #49617a;background:#172433;color:#eaf3fc;border-radius:7px;cursor:pointer}.scene-tools button[aria-pressed=true]{border-color:#75cfff;background:#174b69}.scene-hint{font-size:12px;color:#a9c1d3}.scene-scroll{min-width:0;width:100%;overflow:auto;border-radius:8px;overscroll-behavior-x:contain;scrollbar-color:#587991 #101a28}.scene-scroll.is-expanded svg{width:max(100%,1120px);max-width:none!important;max-height:none!important;height:auto!important;min-height:0!important;flex:none}.scene-scroll:focus-visible,.scene-tools button:focus-visible{outline:2px solid #ffd66b;outline-offset:2px}@media(max-width:760px){.scene-tools button{min-height:36px}.scene-scroll.is-expanded svg{width:max(100%,1120px)}.scene-hint{font-size:12px}.stage{min-width:0}}
 .prediction-check{border-top:1px solid #405268;margin-top:18px;padding-top:4px}.prediction-check details{border:1px solid #49617a;border-radius:8px;padding:10px 12px;background:#132130}.prediction-check summary{cursor:pointer;color:#9bdfff;font-weight:600;min-height:32px}.prediction-check details p{margin:8px 0 0;color:#eaf3fc}.prediction-check summary:focus-visible{outline:2px solid #ffd66b;outline-offset:3px}.stat b{overflow-wrap:anywhere}@media(max-width:760px){nav button{min-height:40px}.buttons button{min-height:40px}.controls input[type=range]{min-height:28px}.concept{overflow-wrap:anywhere}.concept table{font-size:13px}}
+/* Classroom and mobile layout v3 */
+.layout{align-items:start}
+.stage,.stage>section,.scene-scroll,.controls{min-width:0}
+.scene-scroll:not(.is-expanded)>svg{min-height:0!important;width:100%;height:auto;max-width:100%;margin-inline:auto}
+.scene-tools{min-height:32px;margin-bottom:5px}
+.scene-tools button,.lab-fullscreen{min-height:32px;white-space:normal}
+.stat b,.stat small,.controls label,.note,.status{overflow-wrap:anywhere}
+.controls label b{min-width:0;text-align:right}
+.controls input,.controls select{max-width:100%;min-width:0}
+.buttons button{min-width:0;white-space:normal}
+.concept{min-width:0;overflow-wrap:anywhere;overflow-x:auto}
+.lab-jump{display:none}
+@media(min-width:1000px) and (min-height:560px){
+ header{padding:8px 16px;gap:12px}
+ nav{padding-bottom:6px}
+ .layout{grid-template-columns:minmax(0,1fr) clamp(265px,22vw,310px);gap:10px}
+ .stage,.panel{padding:10px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:var(--lab-scene-height,calc(100vh - 230px))!important}
+ .controls{max-height:var(--lab-panel-height,calc(100vh - 105px));overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior-y:contain}
+ .controls label{margin-top:7px}
+ .stat{padding:6px 8px}
+ .stat small{font-size:12px}
+ .stat b{font-size:clamp(15px,1.5vw,22px)}
+}
+@media(min-width:761px) and (max-width:999px){.layout{grid-template-columns:minmax(0,1fr) 255px;gap:8px}.stage,.panel{padding:8px}.scene-scroll:not(.is-expanded)>svg{max-height:none!important}}
+@media(max-width:760px){
+ header{gap:6px;padding:8px 10px}header h1{width:100%;font-size:20px}
+ nav{gap:5px;padding:0 8px 8px}nav button{flex:1 1 135px;min-height:44px;padding:6px 8px;font-size:14px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:8px}
+ .stage,.panel{padding:8px}
+ .scene-scroll:not(.is-expanded)>svg{max-height:none!important}
+ .scene-tools{justify-content:space-between;gap:5px}
+ .scene-tools button,.controls button,.controls select,.lab-fullscreen,.lab-jump{min-height:44px}
+ .scene-tools button{font-size:13px;padding:6px 9px}
+ .controls input[type=range]{min-height:32px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stat b{font-size:17px}
+ .lab-jump{display:inline-flex;align-items:center;justify-content:center}
+ .controls>.lab-jump{margin:0 0 7px}
+ .scene-scroll.is-expanded svg{width:max(100%,960px)}
+}
+@media(max-height:559px){.scene-scroll:not(.is-expanded)>svg{max-height:none!important;min-height:0!important}}
 </style></head><body><header><a href="index.html?unit=06_%EC%A0%84%EA%B8%B0%EC%99%80_%ED%9A%8C%EB%A1%9C#catalogue">← 목록으로 돌아가기</a><h1>교류와 RLC 공명 통합실험실</h1></header><nav aria-label="실험 탭"><button id="tabsingle" aria-selected="true">1. R·L·C 교류 특성</button><button id="tabseries" aria-selected="false">2. 직렬 RLC 공명</button><button id="tabconcept" aria-selected="false">3. 개념과 탐구</button></nav><main><section id="single" class="layout" ><div class="stage"><svg id="singleSvg" viewBox="0 0 960 490" role="img" aria-label="교류 소자의 위상 비교"></svg><div class="stats"><div class="stat"><small>임피던스 크기</small><b id="singleStat0"></b></div><div class="stat"><small>전류 실효값</small><b id="singleStat1"></b></div><div class="stat"><small>전압−전류 위상차</small><b id="singleStat2"></b></div><div class="stat"><small>평균 소비 전력</small><b id="singleStat3"></b></div></div><p class="status" id="singleStatus"></p></div><aside class="panel controls"><strong>교류 소자의 위상 비교</strong><label for="element">회로 소자</label><select id="element"><option value="R">저항 R</option><option value="L">코일 L</option><option value="C">축전기 C</option></select><label for="singlef">교류 진동수<b id="singlefVal"></b></label><input id="singlef" type="range" min="10" max="1000" step="0.01" value="100"><label for="singler">저항<b id="singlerVal"></b></label><input id="singler" type="range" min="10" max="100" step="5" value="30"><label for="singlel">코일 인덕턴스<b id="singlelVal"></b></label><input id="singlel" type="range" min="20" max="200" step="10" value="100"><label for="singlec">축전기 전기용량<b id="singlecVal"></b></label><input id="singlec" type="range" min="10" max="100" step="1" value="47"><label for="singlev">전원 실효 전압<b id="singlevVal"></b></label><input id="singlev" type="range" min="1" max="10" step="0.5" value="5"><div class="buttons"><button class="primary" id="singleStart">시작 / 재개</button><button id="singlePause">정지</button><button id="singleReset">초기화</button></div><p class="note">이상적 소자의 사인파 정상 상태입니다. 선택한 소자의 조절부만 활성화됩니다. 전압과 전류 그래프는 위상 비교를 위해 각각의 최대값으로 정규화했습니다.</p></aside></section><section id="series" class="layout" hidden><div class="stage"><svg id="seriesSvg" viewBox="0 0 960 490" role="img" aria-label="직렬 RLC 회로"></svg><div class="stats"><div class="stat"><small>공명 진동수</small><b id="seriesStat0"></b></div><div class="stat"><small>임피던스 크기</small><b id="seriesStat1"></b></div><div class="stat"><small>전류 실효값</small><b id="seriesStat2"></b></div><div class="stat"><small>평균 소비 전력</small><b id="seriesStat3"></b></div><div class="stat"><small>전압−전류 위상차</small><b id="seriesStat4"></b></div><div class="stat"><small>역률</small><b id="seriesStat5"></b></div></div><p class="status" id="seriesStatus"></p></div><aside class="panel controls"><strong>직렬 RLC 회로</strong><label for="seriesf">교류 진동수<b id="seriesfVal"></b></label><input id="seriesf" type="range" min="10" max="1000" step="0.01" value="100"><label for="seriesr">저항<b id="seriesrVal"></b></label><input id="seriesr" type="range" min="10" max="100" step="5" value="30"><label for="seriesl">코일 인덕턴스<b id="serieslVal"></b></label><input id="seriesl" type="range" min="20" max="200" step="10" value="100"><label for="seriesc">축전기 전기용량<b id="seriescVal"></b></label><input id="seriesc" type="range" min="10" max="100" step="1" value="47"><label for="seriesv">전원 실효 전압<b id="seriesvVal"></b></label><input id="seriesv" type="range" min="1" max="10" step="0.5" value="5"><label for="currentAxis">전류 그래프 세로축</label><select id="currentAxis"><option value="fixed">고정 0~1 A (조건 비교)</option><option value="auto" selected>자동 확대 (공명 관찰)</option></select><div class="buttons"><button id="resonance">공명 진동수 맞추기</button></div><div class="buttons"><button class="primary" id="seriesStart">시작 / 재개</button><button id="seriesPause">정지</button><button id="seriesReset">초기화</button></div><p class="note">이상적 직렬 RLC 정상 상태입니다. 주파수 10~1000 Hz, 전류 축은 자동 확대 또는 0~1 A 고정 모드를 선택할 수 있습니다. 저항과 전압에 따른 전류 크기 비교에는 고정 모드를 사용하세요. 공명 맞추기는 0.01 Hz 단위 근사입니다. 조건 변경 시 위상 애니메이션을 초기화합니다.</p></aside></section><section id="concept" class="panel concept" hidden><h2>교류와 실효값</h2><p>사인파 전압 v(t)=√2 V sin(ωt), 전류 i(t)=√2 I sin(ωt−φ)에서 V와 I는 실효값이다. ω=2πf이며 φ는 전압에서 전류의 위상을 뺀 값이다.</p><h2>저항·코일·축전기</h2><p>저항의 임피던스는 R, 코일의 유도 리액턴스는 Xₗ=ωL, 축전기의 용량 리액턴스는 X꜀=1/(ωC)이다. 이상적 코일에서 전류는 전압보다 90° 늦고, 이상적 축전기에서 90° 빠르다. 저항은 전압과 전류가 같은 위상이다. 이상적 코일과 축전기의 평균 소비 전력은 0이다.</p><h2>직렬 RLC 회로와 공명</h2><p>Z=√[R²+(Xₗ−X꜀)²], I=V/Z, φ=atan2(Xₗ−X꜀,R), 역률 cosφ=R/Z, 평균 전력 P=VI cosφ=I²R이다. 공명 진동수 f₀=1/(2π√LC)에서는 Xₗ=X꜀, Z=R, I=V/R, φ=0이다. 전압 벡터의 합은 전원 전압이며 코일과 축전기 전압은 각각 전원 전압보다 클 수도 있다. 저항이 클수록 공명 곡선의 최대 전류가 감소하고 상대적인 폭은 넓어진다.</p><h2>탐구하기</h2><p>① R, L, C의 위상과 평균 소비 전력을 비교한다. ② 주파수를 공명 진동수 아래와 위로 바꾸고 위상 부호를 비교한다. ③ 공명 버튼을 누르고 Xₗ과 X꜀가 같아지는지 확인한다. ④ L 또는 C를 증가시켜 공명 진동수가 낮아짐을 확인한다.</p><p>이 모델은 사인파 전원과 이상적 선형 소자의 정상 상태를 다루며, 스위치 투입 시의 과도 응답 및 실제 코일 손실은 제외한다. 화면은 실제 교류의 빠른 진동 대신 주기당 2초의 표시용 위상 애니메이션을 제공한다.</p><aside class="prediction-check" aria-label="개념 확인"><h2>예측하고 확인하기</h2><p>직렬 RLC 회로에서 L만 4배로 늘리면 공명 진동수는 어떻게 변하는가?</p><details><summary>실험으로 확인한 후 해설 보기</summary><p>절반이 된다. f₀=1/(2π√LC)이므로 L의 제곱근에 반비례한다.</p></details></aside></section></main><footer>© wisewhisper · 온라인 과학실험실 · 교육·비영리 이용 허용 · 저작권 표시 삭제 및 무단 공개 재배포·상업적 이용 금지</footer><script>(function lab(document,requestAnimationFrame,cancelAnimationFrame){
 "use strict";
 const $=id=>document.getElementById(id),v=id=>Number($(id).value),pi=Math.PI,F="#dceaf5",C="#69d2ff",O="#ffc479",G="#91efb4",P="#c5a8ff",fmt=(x,d=2)=>(Math.abs(x)<.5*10**(-d)?0:x).toFixed(d);
@@ -57,4 +99,49 @@ $("element").addEventListener("change",()=>reset("single"));$("currentAxis").add
 for(const k of ["single","series","concept"])$("tab"+k).onclick=()=>{stop();tab=k;for(const n of ["single","series","concept"]){$(n).hidden=n!==k;$("tab"+n).setAttribute("aria-selected",String(n===k));}draw(k);};
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();draw(tab);}});
 draw("single");draw("series");return {model,read,phase};
-})(document,requestAnimationFrame,cancelAnimationFrame);</script><script>(function installSceneZoom(doc){let count=0;for(const svg of doc.querySelectorAll(".stage > svg")){const host=svg.parentElement;if(!host)continue;const tools=doc.createElement("div"),btn=doc.createElement("button"),hint=doc.createElement("span"),wrap=doc.createElement("div");tools.className="scene-tools";btn.type="button";btn.textContent="실험 화면 확대";btn.setAttribute("aria-pressed","false");hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label","실험 화면");host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);tools.append(hint,btn);btn.addEventListener("click",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"전체 화면 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}});count++;}return count;})(document);</script></body></html>
+})(document,requestAnimationFrame,cancelAnimationFrame);</script><script>(function installClassroomLayout(doc,win){
+"use strict";
+const q=(s,el=doc)=>Array.from(el.querySelectorAll(s));
+const make=(label,cls,action)=>{const b=doc.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.addEventListener("click",action);return b;};
+const jump=el=>{if(!el)return;el.setAttribute("tabindex","-1");el.scrollIntoView({block:"start",behavior:"auto"});el.focus({preventScroll:true});};
+const scenes=q(".stage > svg, .stage > section > svg"),entries=[];
+let queued=false;
+const visible=el=>el.getClientRects().length>0;
+const outer=el=>{if(!visible(el))return 0;const s=win.getComputedStyle(el);return el.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0);};
+function fit(){
+ queued=false;
+ for(const {stage,host,wrap,layout} of entries){
+  if(!visible(wrap)||!layout)continue;
+  const y=stage.getBoundingClientRect().top+win.scrollY;
+  const avail=Math.max(220,win.innerHeight-y-12);
+  const chrome=q(":scope > *",stage).filter(el=>el!==host&&el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const nested=host===stage?0:q(":scope > *",host).filter(el=>el!==wrap).reduce((n,el)=>n+outer(el),0);
+  const styles=win.getComputedStyle(stage);
+  const inset=(parseFloat(styles.paddingTop)||0)+(parseFloat(styles.paddingBottom)||0)+(parseFloat(styles.borderTopWidth)||0)+(parseFloat(styles.borderBottomWidth)||0);
+  const h=Math.max(220,Math.floor(avail-chrome-nested-inset-5))+"px",p=Math.floor(avail)+"px";
+  if(wrap.style.getPropertyValue("--lab-scene-height")!==h)wrap.style.setProperty("--lab-scene-height",h);
+  if(layout.style.getPropertyValue("--lab-panel-height")!==p)layout.style.setProperty("--lab-panel-height",p);
+ }
+}
+const schedule=()=>{if(!queued){queued=true;win.requestAnimationFrame(fit);}};
+const ro=typeof win.ResizeObserver==="function"?new win.ResizeObserver(schedule):null;
+const panels=new Map();
+for(const svg of scenes){
+ const host=svg.parentElement,stage=svg.closest(".stage"),layout=stage.closest(".layout"),panel=layout&&layout.querySelector(".controls");if(!host||!stage||!layout)continue;
+ const tools=doc.createElement("div"),hint=doc.createElement("span"),wrap=doc.createElement("div");
+ tools.className="scene-tools";hint.className="scene-hint";hint.hidden=true;hint.textContent="좌우로 이동하여 자세히 관찰";
+ wrap.className="scene-scroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label",svg.getAttribute("aria-label")||"실험 화면");
+ const btn=make("실험 화면 확대","",()=>{const expanded=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(expanded));btn.textContent=expanded?"맞춤 보기":"실험 화면 확대";hint.hidden=!expanded;wrap.classList.toggle("is-expanded",expanded);if(expanded)wrap.setAttribute("tabindex","0");else{wrap.removeAttribute("tabindex");wrap.scrollLeft=0;}schedule();});btn.setAttribute("aria-pressed","false");
+ host.insertBefore(tools,svg);host.insertBefore(wrap,svg);wrap.append(svg);
+ if(panel){tools.append(make("조작부 ↓","lab-jump",()=>jump(panel)));if(!panels.has(panel)){panels.set(panel,stage);panel.prepend(make("실험 화면 ↑","lab-jump",()=>jump(stage)));}}
+ tools.append(hint,btn);entries.push({stage,host,wrap,layout});
+ if(ro){ro.observe(tools);for(const el of q(".stats,.status,.stepbox,.note",stage))ro.observe(el);}
+}
+const header=doc.querySelector("header");if(header&&doc.fullscreenEnabled&&doc.documentElement.requestFullscreen){
+ const full=make("⛶ 전체 화면","lab-fullscreen",async()=>{try{if(doc.fullscreenElement)await doc.exitFullscreen();else await doc.documentElement.requestFullscreen();}catch{full.textContent="전체 화면 사용 불가";}});
+ doc.addEventListener("fullscreenchange",()=>{full.textContent=doc.fullscreenElement?"전체 화면 종료":"⛶ 전체 화면";schedule();});header.append(full);
+}
+if(ro){for(const el of q("header,nav"))ro.observe(el);}
+if(typeof win.MutationObserver==="function")new win.MutationObserver(schedule).observe(doc.querySelector("main"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
+win.addEventListener("resize",schedule);schedule();
+})(document,window);</script></body></html>
