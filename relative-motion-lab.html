@@ -26,7 +26,7 @@ let s=base()+tx(480,29,"두 자동차는 서로 다른 차로에서 일정한 �
 for(const [y,title,xa,xb,ua,ub] of [[63,"지면 기준계",p.a,p.b,a,b],[273,"자동차 A 기준계",0,p.rel,0,p.vr]]){s+=rect(35,y+32,890,137,"#243342",8)+rect(35,y+42,890,117,"#18232f",4)+ln(35,y+100,925,y+100,"#e9cf80",2,'stroke-dasharray="15 12"')+tx(45,y+18,title,G,18,"start");for(let j=-4;j<=4;j++){let x=M*j/4;s+=ln(X(x),y+32,X(x),y+169,"#5d6f80",.8,'stroke-dasharray="3 5"')+tx(X(x),y+187,fmt(x,0),F,12);}s+=car(X(xa),y+78,C,a,"A")+car(X(xb),y+132,O,b,"B");
 for(const [x,yy,u,color] of [[xa,y+78,ua,C],[xb,y+132,ub,O]]){const end=X(x)+Math.sign(u)*Math.min(76,Math.abs(u)*2.6);s+=ar(X(x),yy+19,end,yy+19,color)+tx(X(x),yy+32,fmt(u,1)+" m/s",color,12);}}
 s+=tx(480,484,"공통 거리 축척 (m) · 오른쪽이 양(+)의 방향 · 자동차 크기는 확대 표현",F,14);
-$("carSvg").innerHTML=s;stats("car",[fmt(a,1)+" m/s",fmt(b,1)+" m/s",fmt(p.vr,1)+" m/s",fmt(p.rel,1)+" m"]);autoButtons("car");}
+$("carSvg").innerHTML=s.replace(/id="(blue|orange|water)"/g,\'id="car-$1"\').replace(/url\(#(blue|orange|water)\)/g,"url(#car-$1)");stats("car",[fmt(a,1)+" m/s",fmt(b,1)+" m/s",fmt(p.vr,1)+" m/s",fmt(p.rel,1)+" m"]);autoButtons("car");}
 function drawTrain(){const t=times.train,u=v("trainV"),w=v("throwV"),p=trainModel(u,w,t),T=p.T;values("train");const extent=Math.max(10,Math.abs(u*T)+8),H=Math.max(2,w*w/(2*g)),left=22,wide=450;
 let s=base()+tx(480,26,"등속 열차에서 공을 수직 위로 던진 후 같은 높이에서 받기",F,19);
 for(const [j,title,ground] of [[0,"지면 관찰자",true],[1,"열차 안 관찰자",false]]){const x0=left+j*466,x=x0+wide/2,y=355,sx=(wide/2-28)/extent,sy=230/H,X=n=>x+n*sx,Y=n=>y-n*sy,trainX=ground?u*t:0,ballX=ground?p.x:0;
@@ -42,7 +42,7 @@ s+=poly(trail,ground?O:C,3)+dot(X(ballX),Y(Math.max(0,p.y)),8,"#ffefb0")+dot(X(b
 const vx=ground?u:0,vy=w-g*t;const norm=Math.max(1,Math.abs(u),w);s+=ar(X(ballX),Y(Math.max(0,p.y)),X(ballX)+55*vx/norm,Y(Math.max(0,p.y))-55*vy/norm,G,3);
 s+=tx(x,430,"x = "+fmt(ballX,2)+" m  ·  y = "+fmt(Math.max(0,p.y),2)+" m",F,15);}
 s+=tx(480,477,"공통 가로·세로 축척 (서로 다름) · 점선: 전체 예상 궤적 · 초록: 순간 속도",F,14);
-$("trainSvg").innerHTML=s;stats("train",[fmt(u,1)+" m/s","0.0 m/s",fmt(w-g*t,2)+" m/s",fmt(T,2)+" s"]);autoButtons("train");}
+$("trainSvg").innerHTML=s.replace(/id="(blue|orange|water)"/g,\'id="train-$1"\').replace(/url\(#(blue|orange|water)\)/g,"url(#train-$1)");stats("train",[fmt(u,1)+" m/s","0.0 m/s",fmt(w-g*t,2)+" m/s",fmt(T,2)+" s"]);autoButtons("train");}
 function drawBoat(){const t=times.boat,c=v("current"),b=v("boatV"),h=v("heading"),W=v("width"),p=boatModel(c,b,h,W,t);values("boat");const M=Math.max(W*.6,Math.abs(p.drift)*1.15,Math.abs(p.wx*p.T)*1.15),X=n=>268+n*210/M,Y=n=>413-n*320/W;
 let s=base()+tx(268,29,"지면에서 본 배의 운동",F,19)+rect(22,73,492,360,"url(#water)",8)+rect(22,53,492,40,"#304b37",5)+rect(22,413,492,39,"#304b37",5)+tx(268,77,"맞은편 강둑",F,15)+tx(268,439,"출발 강둑",F,15);
 for(let j=1;j<=7;j++){const yy=93+j*40;s+=ln(40,yy,495,yy,"#36566d",1,'stroke-dasharray="9 12"');for(let i=0;i<4;i++){const xx=70+i*115;s+=ar(xx,yy,xx+Math.sign(c)*Math.min(35,Math.abs(c)*9),yy,"#587d95",1.5);}}
@@ -53,7 +53,7 @@ const vx=738,vy=325,S=Math.min(28,136/Math.max(1,Math.abs(c),Math.abs(p.wx),Math
 const ax=vx+p.wx*S,ay=vy-p.wy*S,ex=vx+p.gx*S;
 s+=ar(vx,vy,ax,ay,C,4)+ar(ax,ay,ex,ay,O,3)+ar(vx,vy,ex,ay,G,3)+dot(vx,vy,4,F)+tx(555,374,"파랑: 물에 대한 배의 속도 "+fmt(b,1)+" m/s",C,14,"start")+tx(555,401,"주황: 지면에 대한 물의 속도 "+fmt(c,1)+" m/s",O,14,"start")+tx(555,428,"초록: 지면에 대한 배의 속도 "+fmt(p.groundSpeed,2)+" m/s",G,14,"start");
 s+=tx(737,476,"v배/지면 = v배/물 + v물/지면",F,16);
-$("boatSvg").innerHTML=s;stats("boat",[fmt(p.gx,2)+" m/s",fmt(p.wy,2)+" m/s",fmt(p.T,2)+" s",fmt(p.drift,2)+" m"]);autoButtons("boat");const possible=Math.abs(c)<b,angle=possible?Math.asin(-c/b)*180/Math.PI:NaN;$("boatHint").textContent=possible?"정면 도착에 필요한 각도: "+fmt(angle,1)+"°"+(Math.abs(angle)>60?" (현재 조절 범위 밖)":""):"현재 유속에서는 유한한 시간에 정면 도착할 수 없습니다.";}
+$("boatSvg").innerHTML=s.replace(/id="(blue|orange|water)"/g,\'id="boat-$1"\').replace(/url\(#(blue|orange|water)\)/g,"url(#boat-$1)");stats("boat",[fmt(p.gx,2)+" m/s",fmt(p.wy,2)+" m/s",fmt(p.T,2)+" s",fmt(p.drift,2)+" m"]);autoButtons("boat");const possible=Math.abs(c)<b,angle=possible?Math.asin(-c/b)*180/Math.PI:NaN;$("boatHint").textContent=possible?"정면 도착에 필요한 각도: "+fmt(angle,1)+"°"+(Math.abs(angle)>60?" (현재 조절 범위 밖)":""):"현재 유속에서는 유한한 시간에 정면 도착할 수 없습니다.";}
 const draw=k=>({car:drawCar,train:drawTrain,boat:drawBoat}[k]||(()=>{}))();
 function frame(now){if(!running)return;if(last===null)last=now;const dt=Math.min(.1,(now-last)/1000)*specs[tab].rate;last=now;times[tab]=Math.min(duration(tab),times[tab]+dt);if(times[tab]>=duration(tab)-1e-9)stop();draw(tab);if(running)raf=requestAnimationFrame(frame);}
 function start(k){if(tab!==k||running||times[k]>=duration(k)-1e-9)return;running=true;last=null;draw(k);raf=requestAnimationFrame(frame);}
