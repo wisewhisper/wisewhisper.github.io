@@ -21,7 +21,7 @@ const vals=k=>[0,1,2].map(i=>v(k+i));
 function labels(k,labels){for(let i=0;i<3;i++)$(k+i+"Val").textContent=Math.round(v(k+i)*100)+"%";}
 function stats(k,a){a.forEach((s,i)=>$(k+"Stat"+i).textContent=s);}
 function mixDiagram(k,a,sub){
-const p=[[380,170],[580,170],[480,310]],r=155;
+const p=[[380,176],[580,176],[480,285]],r=122;
 let s=base()+tx(480,29,sub?"흰 종이 위 이상적 CMY 색소층":"검은 스크린 위 RGB 빛의 겹침",F,21);
 s+=rect(25,45,910,365,sub?"#ffffff":"#000000",8,"#40556b");
 let defs="<defs>";
@@ -30,15 +30,15 @@ for(let mask=1;mask<8;mask++){defs+=`<mask id="${k}mask${mask}" maskUnits="userS
 s+=defs+"</defs>";
 for(let mask=1;mask<8;mask++){let shape=rect(25,45,910,365,rgb(sub?subtractive(a,mask):additive(a,mask)));for(let i=0;i<3;i++)if(mask&(1<<i))shape=`<g clip-path="url(#${k}clip${i})">${shape}</g>`;s+=`<g mask="url(#${k}mask${mask})">${shape}</g>`;}
 for(let i=0;i<3;i++)s+=`<circle cx="${p[i][0]}" cy="${p[i][1]}" r="${r}" fill="none" stroke="${sub?"#4c5966":"#8b99a7"}" stroke-dasharray="5 5" stroke-opacity=".6"/>`;
-for(let i=0;i<3;i++){const [x,y]=[[265,108],[695,108],[480,389]][i];s+=tx(x,y,(sub?pigments:names)[i],sub?"#172033":"#e8f2ff",17);}
+for(let i=0;i<3;i++){const [x,y]=[[275,100],[685,100],[480,389]][i];s+=tx(x,y,(sub?pigments:names)[i],sub?"#172033":"#e8f2ff",17);}
 s+=tx(480,446,"세 영역이 겹친 곳",F,16)+rect(401,455,158,24,rgb(sub?subtractive(a,7):additive(a,7)),5,"#748598")+tx(574,473,hex(sub?subtractive(a,7):additive(a,7)),F,14,"start");
 return s;
 }
 function drawMix(k){const sub=k==="cmy",a=vals(k),out=sub?subtractive(a,7):additive(a,7);labels(k);$(k+"Svg").innerHTML=mixDiagram(k,a,sub);stats(k,[...out.map(x=>Math.round(x*100)+"%"),hex(out)]);}
 function drawShadow(){const a=vals("sh"),ox=Number($("objectX").value),half=Number($("objectWidth").value)/2,sources=[330,480,630],intervals=sources.map(x=>shadowInterval(x,ox,half)),left=35,right=925;
 labels("sh");$("objectXVal").textContent=ox-480+" (상대 위치)";$("objectWidthVal").textContent=half*2+" (모형 단위)";
-let s=base()+tx(480,27,"세 조명이 불투명 물체를 비출 때 생기는 컬러 그림자",F,20);
-for(let i=0;i<3;i++){const sx=sources[i],col=rgb(additive(a,1<<i)),[l,r]=intervals[i];s+=ln(sx,75,Math.max(left,l),400,cs[i],1.5,'stroke-dasharray="5 5" opacity=".8"')+ln(sx,75,Math.min(right,r),400,cs[i],1.5,'stroke-dasharray="5 5" opacity=".8"')+circ(sx,75,18,col,"#8294a8")+tx(sx,49,names[i],cs[i],15);}
+let s=base()+tx(480,27,"세 조명이 불투명 물체를 비출 때 생기는 컬러 그림자",F,20)+'<defs><clipPath id="shadowRayClip"><rect x="35" y="75" width="890" height="325"/></clipPath></defs>';
+for(let i=0;i<3;i++){const sx=sources[i],col=rgb(additive(a,1<<i)),[l,r]=intervals[i];s+=`<g clip-path="url(#shadowRayClip)">`+ln(sx,75,l,400,cs[i],1.5,'stroke-dasharray="5 5" opacity=".8"')+ln(sx,75,r,400,cs[i],1.5,'stroke-dasharray="5 5" opacity=".8"')+"</g>"+circ(sx,75,18,col,"#8294a8")+tx(sx,49,names[i],cs[i],15);}
 s+=rect(ox-half,200,half*2,20,"#9ca9b8",4,"#e3edf4")+tx(ox,193,"불투명 물체",F,14);
 const cuts=[left,right,...intervals.flat().filter(x=>x>left&&x<right)].sort((a,b)=>a-b);
 for(let i=0;i<cuts.length-1;i++){const l=cuts[i],r=cuts[i+1],c=shadowColor((l+r)/2,a,intervals);if(r-l>.001)s+=rect(l,400,r-l,45,rgb(c));}
