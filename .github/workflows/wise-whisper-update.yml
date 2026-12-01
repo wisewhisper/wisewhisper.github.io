@@ -1,0 +1,83 @@
+name: Publish WiseWhisper Windows updates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'wise-whisper-updates/src/**'
+      - 'wise-whisper-updates/VERSION'
+      - '.github/workflows/wise-whisper-update.yml'
+permissions:
+  contents: write
+concurrency:
+  group: wisewhisper-updates
+  cancel-in-progress: false
+jobs:
+  build-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - name: Compile Windows x64 and pack ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd wise-whisper-updates
+          V=$(tr -d '\r\n ' < VERSION)
+          [[ "$V" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || exit 1
+          mkdir -p dist
+          export GOOS=windows GOARCH=amd64 CGO_ENABLED=0 GO111MODULE=off
+          go build -trimpath -ldflags='-s -w -H windowsgui' -o src/updater.exe ./updater
+          python3 - "$V" <<'PY'
+          import sys,pathlib,re
+          v=sys.argv[1]
+          p=pathlib.Path('src/app.html')
+          s=p.read_text(encoding='utf-8')
+          s=re.sub(r'v5\.19', 'v'+v, s)
+          s=s.replace("WW_VERSION='5.19'", "WW_VERSION='"+v+"'")
+          p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('src/main.go')
+          s=p.read_text(encoding='utf-8').replace('const version = "5.19"','const version = "'+v+'"')
+          p.write_text(s,encoding='utf-8')
+          PY
+          go build -trimpath -ldflags='-s -w -H windowsgui' -o "dist/WiseWhisper_v${V//./_}.exe" ./src
+          cp README.txt dist/README.txt
+          cd dist
+          zip -9 "WiseWhisper_v${V//./_}.zip" "WiseWhisper_v${V//./_}.exe" README.txt
+          sha256sum "WiseWhisper_v${V//./_}.exe" | tee sha256.txt
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          V=$(tr -d '\r\n ' < wise-whisper-updates/VERSION)
+          tag="v${V}"
+          exe="wise-whisper-updates/dist/WiseWhisper_v${V//./_}.exe"
+          zip="wise-whisper-updates/dist/WiseWhisper_v${V//./_}.zip"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$exe" "$zip" --clobber
+          else
+            gh release create "$tag" "$exe" "$zip" --title "WiseWhisper v${V}" --notes 'Windows 64bit 업데이트 · 학생 데이터는 로컬에만 저장됩니다.'
+          fi
+      - name: Update stable manifest (after release)
+        shell: bash
+        run: |
+          set -euo pipefail
+          V=$(tr -d '\r\n ' < wise-whisper-updates/VERSION)
+          hash=$(cut -d' ' -f1 wise-whisper-updates/dist/sha256.txt)
+          python3 - "$V" "$hash" <<'PY'
+          import sys,json,pathlib
+          v,h=sys.argv[1:]
+          p=pathlib.Path('wise-whisper-updates/manifest.json')
+          data={'version':v,'asset_url':'https://github.com/wisewhisper/wisewhisper.github.io/releases/download/v'+v+'/WiseWhisper_v'+v.replace('.','_')+'.exe','sha256':h,'notes':'Windows용 자동 업데이트 · 안정성 및 실행 방식 개선'}
+          p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add wise-whisper-updates/manifest.json
+          if ! git diff --cached --quiet; then git commit -m 'Publish WiseWhisper update manifest' && git push; fi
