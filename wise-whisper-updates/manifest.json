@@ -1,0 +1,6 @@
+{
+  "version": "5.19",
+  "asset_url": "https://github.com/wisewhisper/wisewhisper.github.io/releases/download/v5.19/WiseWhisper_v5_19.exe",
+  "sha256": "05369d34d774c320f6120dd85ca8ee8fa28225b0623c15f4525a6aea4987b620",
+  "notes": "Windows용 자동 업데이트 기능 시작"
+}
