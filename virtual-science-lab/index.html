@@ -36,19 +36,19 @@ const a=Number($("angle").value),sign=$("direction").value==="away"?1:-1,deg=a*s
 $("angleValue").textContent=a+"°";$("angleText").textContent=heat?"수직 기준 "+a+"° · "+(sign===1?"사람 없는 방향":"실험자 방향"):"";
 $("sceneTitle").textContent=(step+1)+". "+lessons[step].name;
 const cx=wash?552:390,cy=wash?205:210;
-$("tube").setAttribute("transform","translate("+cx+" "+cy+") rotate("+(-deg)+")");
+$("tube").setAttribute("transform","translate("+cx+" "+cy+") rotate("+deg+")");
 const level=wash?175:($("fill").value==="full"?-47:53);
-for(const id of ["liquid","surface"])$(id).setAttribute("transform","rotate("+deg+") translate(0 "+(level-53)+")");
+for(const id of ["liquid","surface"])$(id).setAttribute("transform","rotate("+(-deg)+") translate(0 "+(level-53)+")");
 $("gripArt").setAttribute("transform","translate(0 "+(lower?133:0)+")");$("handArt").setAttribute("transform","translate(0 "+(lower?133:0)+")");
-vis("gripArt",grip==="holder"&&!wash);vis("handArt",grip==="hand"&&!wash);vis("safeZone",heat);vis("person",!wash);vis("burner",heat);vis("waterTap",wash);vis("brush",wash&&$("wash").value==="brush"&&(phase==="running"||done));
+vis("gripArt",grip==="holder"&&!wash);vis("handArt",grip==="hand"&&!wash);vis("safeZone",heat);vis("person",!wash);vis("burner",heat);vis("waterTap",wash);vis("brush",wash&&$("wash").value==="brush"&&((phase==="running"&&elapsed>12)||done));
 const shift=phase==="running"&&heat?Math.sin(elapsed*.6)*22:0;
 $("burner").setAttribute("transform","translate("+(cx-95*Math.sin(rad)+shift)+" 0)");
 if(wash)$("brush").setAttribute("transform","translate(0 "+(phase==="running"?Math.sin(elapsed*.7)*28:0)+")");
-$("sceneCaption").textContent=heat?"입구를 사람에게 향하지 않게 합니다.":wash?"잔류 시약 처리 후 충분히 식혀 세척합니다.":"실온 시험관 · 잡는 도구와 위치";
-$("heatReadout").textContent="상태: "+(hot?"가열 후 식히는 중":phase==="running"&&heat?"가열 중":done&&wash?"세척 완료":"실온·모형");
+$("sceneCaption").textContent=heat?"입구를 사람에게 향하지 않게 합니다.":wash?"잔류 시약 처리 후 충분히 식혀 세척합니다.":"실온 시험관(새 모형) · 잡는 도구와 위치";
+$("heatReadout").textContent="상태: "+(phase==="running"&&heat?"가열 중":hot?"가열 후 식히는 중":done&&wash?"세척 완료":"실온·모형");
 }
 function finish(msg){cancel();phase="done";done=true;completed.add(step);progress(100);state(msg,"good");$("next").disabled=false;render();}
-function setStep(i){cancel();step=i;elapsed=0;phase="idle";done=false;$("ppe").checked=false;$("grip").value=i===2?"holder":"none";$("position").value="upper";$("direction").value="away";$("angle").value=i===2?45:0;$("motion").value="move";$("fill").value="third";$("wash").value="brush";show("ppeGroup",i<3);show("gripGroup",i<3);show("positionGroup",i<3);show("directionGroup",i===2);show("angleGroup",i===2);show("heatGroup",i===2);show("washGroup",i===3);$("taskTitle").textContent=lessons[i].name;$("taskDesc").textContent=lessons[i].desc;$("run").textContent=i===2?"가열 시작":i===3?"식히기·세척 시작":"조작 확인";$("next").textContent=i===3?"로비로 돌아가기":"다음 단계 →";$("next").disabled=true;progress(0);state("조건을 선택한 뒤 실행하세요.");document.querySelectorAll("#steps button").forEach((b,j)=>{b.setAttribute("aria-pressed",String(j===i));b.textContent=(completed.has(j)?"✓ ":"")+(j+1)+". "+lessons[j].name});render();}
+function setStep(i){cancel();step=i;elapsed=0;phase="idle";done=false;if(i<3)hot=false;$("ppe").checked=false;$("grip").value=i===2?"holder":"none";$("position").value="upper";$("direction").value="away";$("angle").value=i===2?45:0;$("motion").value="move";$("fill").value="third";$("wash").value="brush";show("ppeGroup",i<3);show("gripGroup",i<3);show("positionGroup",i<3);show("directionGroup",i===2);show("angleGroup",i===2);show("heatGroup",i===2);show("washGroup",i===3);$("taskTitle").textContent=lessons[i].name;$("taskDesc").textContent=lessons[i].desc;$("run").textContent=i===2?"가열 시작":i===3?"식히기·세척 시작":"조작 확인";$("next").textContent=i===3?"로비로 돌아가기":"다음 단계 →";$("next").disabled=true;progress(0);state("조건을 선택한 뒤 실행하세요.");document.querySelectorAll("#steps button").forEach((b,j)=>{b.setAttribute("aria-pressed",String(j===i));b.textContent=(completed.has(j)?"✓ ":"")+(j+1)+". "+lessons[j].name});render();}
 function validate(){
 if(step<3&&!$("ppe").checked)return "먼저 보안경 착용을 확인하세요.";
 if(step===0&&$("grip").value!=="hand")return "실온 시험관을 손으로 안정적으로 잡는 연습입니다.";
@@ -66,9 +66,9 @@ if(timer)return;const err=validate();if(err){state(err,"warn");return;}
 if(step===0){finish("올바른 실온 시험관 잡기입니다.");return;}
 if(step===1){finish("집게 위치가 적절합니다. 가열 단계로 이동하세요.");return;}
 elapsed=0;done=false;phase="running";$("run").disabled=true;$("stop").disabled=false;$("next").disabled=true;for(const el of document.querySelectorAll(".controls select,.controls input"))el.disabled=true;
-state(step===2?"안전 조건을 확인했습니다. 고르게 가열하는 모습을 관찰하세요.":"잔류 시약을 지정 용기에 처리했다고 가정하고 식힘·세척 절차를 연습합니다.","good");
+state(step===2?"안전 조건을 확인했습니다. 고르게 가열하는 모습을 관찰하세요.":"충분히 식힌 뒤 잔류 시약을 지정 용기에 처리하는 절차와 세척을 연습합니다.","good");
 if(step===2){vis("fire",true);hot=true;}
-timer=setInterval(()=>{elapsed++;progress(Math.min(100,elapsed/32*100));if(step===2){vis("bubbles",elapsed>14);}else if(elapsed>12){hot=false;vis("stream",true);}render();if(elapsed>=32){if(step===2){hot=true;finish("가열 종료. 시험관은 뜨거우므로 충분히 식히세요.");}else{hot=false;finish("식힘과 세척 절차를 완료했습니다. 실제로는 충분한 냉각과 적절한 폐기 절차가 필요합니다.");}}},150);
+timer=setInterval(()=>{elapsed++;progress(Math.min(100,elapsed/32*100));if(step===2){vis("bubbles",elapsed>14);}else if(elapsed>12){hot=false;vis("stream",true);vis("brush",true);}render();if(elapsed>=32){if(step===2){hot=true;finish("가열 종료. 시험관은 뜨거우므로 충분히 식히세요.");}else{hot=false;finish("식힘과 세척 절차를 완료했습니다. 실제로는 충분한 냉각과 적절한 폐기 절차가 필요합니다.");}}},150);
 }
 function openLab(){show("lobby",false);show("lab",true);tab(false);setStep(0);}
 function lobby(){cancel();show("lab",false);show("lobby",true);}
