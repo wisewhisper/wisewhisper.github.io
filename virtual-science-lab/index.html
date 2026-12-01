@@ -35,14 +35,13 @@ function render(){
 const a=Number($("angle").value),sign=$("direction").value==="away"?1:-1,deg=a*sign,rad=deg*Math.PI/180,grip=$("grip").value,lower=$("position").value==="lower",wash=step===3,heat=step===2;
 $("angleValue").textContent=a+"°";$("angleText").textContent=heat?"수직 기준 "+a+"° · "+(sign===1?"사람 없는 방향":"실험자 방향"):"";
 $("sceneTitle").textContent=(step+1)+". "+lessons[step].name;
-const cx=wash?552:390,cy=wash?205:210;
+const shift=phase==="running"&&heat?Math.sin(elapsed*.6)*22:0;const cx=(wash?552:390)+shift,cy=wash?205:210;
 $("tube").setAttribute("transform","translate("+cx+" "+cy+") rotate("+deg+")");
 const level=wash?175:($("fill").value==="full"?-47:53);
 for(const id of ["liquid","surface"])$(id).setAttribute("transform","rotate("+(-deg)+") translate(0 "+(level-53)+")");
 $("gripArt").setAttribute("transform","translate(0 "+(lower?133:0)+")");$("handArt").setAttribute("transform","translate(0 "+(lower?133:0)+")");
 vis("gripArt",grip==="holder"&&!wash);vis("handArt",grip==="hand"&&!wash);vis("safeZone",heat);vis("person",!wash);vis("burner",heat);vis("waterTap",wash);vis("brush",wash&&$("wash").value==="brush"&&((phase==="running"&&elapsed>12)||done));
-const shift=phase==="running"&&heat?Math.sin(elapsed*.6)*22:0;
-$("burner").setAttribute("transform","translate("+(cx-95*Math.sin(rad)+shift)+" 0)");
+$("burner").setAttribute("transform","translate("+(390-95*Math.sin(rad))+" 0)");
 if(wash)$("brush").setAttribute("transform","translate(0 "+(phase==="running"?Math.sin(elapsed*.7)*28:0)+")");
 $("sceneCaption").textContent=heat?"입구를 사람에게 향하지 않게 합니다.":wash?"잔류 시약 처리 후 충분히 식혀 세척합니다.":"실온 시험관(새 모형) · 잡는 도구와 위치";
 $("heatReadout").textContent="상태: "+(phase==="running"&&heat?"가열 중":hot?"가열 후 식히는 중":done&&wash?"세척 완료":"실온·모형");
