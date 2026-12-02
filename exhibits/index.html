@@ -625,8 +625,8 @@ body[data-museum-hall="light"] .station .display,body[data-new-gallery] .station
   get('lobby-link').hidden = isLobby || studentCopy;
   get('instructions').hidden = room.hidden = get('movement-console').hidden = isLobby;
   if (!isLobby) get('instructions').textContent = isArcade ?
-    '바닥 또는 게임 전시대를 터치하면 이동해요. 도착한 전시대나 해설사를 눌러 게임을 골라 보세요.' :
-    '가고 싶은 바닥이나 전시대를 터치하면 이동해요. 도착한 전시대나 해설사를 눌러 작품을 살펴보세요.';
+    '바닥 또는 게임 전시대를 터치하면 장애물을 피해 이동해요. 도착한 전시대나 해설사를 눌러 게임을 골라 보세요.' :
+    '가고 싶은 바닥이나 전시대를 터치하면 장애물을 피해 이동해요. 도착한 전시대나 해설사를 눌러 작품을 살펴보세요.';
   const voiceExample = isLobby ? '게임방으로 가' : newGallery ? subject.fiber.name + ' 쪽으로 가' : isEnergy ? '용수철 쪽으로 가' : isMotion ? '포물선 쪽으로 가' : isWave ? '정상파 쪽으로 가' : '프리즘 전시관 쪽으로 가';
   get('voice-help').textContent = '음성 조작을 켜고 “' + voiceExample + '”라고 말하세요.';
   get('voice-examples').textContent = '말해 보세요. “' + voiceExample + '”.';
@@ -703,10 +703,7 @@ body[data-museum-hall="light"] .station .display,body[data-new-gallery] .station
   function updatePosition() {
     player.style.left = position.x + '%';
     player.style.top = position.y + '%';
-    const near = exhibitKeys.filter(isPublished).find(key => {
-      const {x,y} = exhibits[key];
-      return Math.hypot((position.x-x)/12,(position.y-y-28)/14) <= 1;
-    }) || null;
+    const near = nearKey(position);
     if (near === nearby) return;
     stopNarration();
     nearby = near;
@@ -724,12 +721,76 @@ body[data-museum-hall="light"] .station .display,body[data-new-gallery] .station
     status.textContent = nearby ? exhibits[nearby].name+' 전시대에 도착했어요.' : '전시대 앞까지 이동하세요.';
   }
 
+function safePoint(p,obstacles){return p.x>=5&&p.x<=95&&p.y>=38&&p.y<=91&&!obstacles.some(o=>p.x>=o.l&&p.x<=o.r&&p.y>=o.t&&p.y<=o.b);}
+function safeSegment(a,b,obstacles){
+ if(!safePoint(a,obstacles)||!safePoint(b,obstacles))return false;
+ for(const o of obstacles){let lo=0,hi=1;for(const [v,d,min,max] of [[a.x,b.x-a.x,o.l,o.r],[a.y,b.y-a.y,o.t,o.b]]){
+ if(Math.abs(d)<1e-10){if(v<min||v>max){lo=2;break;}}else{let u=(min-v)/d,w=(max-v)/d;if(u>w)[u,w]=[w,u];lo=Math.max(lo,u);hi=Math.min(hi,w);if(lo>hi)break;}}
+ if(lo<=hi)return false;}
+ return true;
+}
+function planRoute(start,requested,obstacles,scale,accept=()=>true){
+ const dist=(a,b)=>Math.hypot((a.x-b.x)/scale,a.y-b.y);
+ const free=p=>safePoint(p,obstacles);
+ const candidates=[];if(free(requested)&&accept(requested))candidates.push({...requested});
+ for(let y=38;y<=91;y+=1.5)for(let x=5;x<=95;x+=1.5){const p={x,y};if(free(p)&&accept(p))candidates.push(p);}
+ for(let x=5;x<=95;x+=1.5){const p={x,y:91};if(free(p)&&accept(p))candidates.push(p);}
+ candidates.sort((a,b)=>dist(a,requested)-dist(b,requested));
+ if(!free(start)||!candidates.length)return null;
+ const exact=candidates[0];if(safeSegment(start,exact,obstacles))return {goal:exact,points:[exact]};
+ const nodes=[{...start}],e=.18;
+ for(const o of obstacles){for(const x of [o.l-e,o.r+e])for(const y of [o.t-e,o.b+e]){
+ const p={x:Math.max(5,Math.min(95,x)),y:Math.max(38,Math.min(91,y))};
+ if(free(p)&&!nodes.some(n=>dist(n,p)<1e-6))nodes.push(p);
+ }}
+ const n=nodes.length,d=Array(n).fill(Infinity),prev=Array(n).fill(-1),visited=Array(n).fill(false);d[0]=0;
+ for(let i=0;i<n;i++){let u=-1;for(let j=0;j<n;j++)if(!visited[j]&&(u<0||d[j]<d[u]))u=j;if(u<0||!Number.isFinite(d[u]))break;visited[u]=true;
+ for(let v=0;v<n;v++){if(visited[v]||!safeSegment(nodes[u],nodes[v],obstacles))continue;const nd=d[u]+dist(nodes[u],nodes[v]);if(nd<d[v]){d[v]=nd;prev[v]=u;}}}
+ for(const goal of candidates){let best=-1,cost=Infinity;for(let i=0;i<n;i++){if(!Number.isFinite(d[i])||!safeSegment(nodes[i],goal,obstacles))continue;const c=d[i]+dist(nodes[i],goal);if(c<cost){cost=c;best=i;}}
+ if(best>=0){const points=[goal];for(let i=best;i>0;i=prev[i])points.unshift(nodes[i]);return {goal,points};}}
+ return null;
+}
+function recoverPoint(p,obstacles,scale){if(safePoint(p,obstacles))return p;let best=null,d=Infinity;for(let y=38;y<=91;y+=1)for(let x=5;x<=95;x+=1){const q={x,y};if(!safePoint(q,obstacles))continue;const dd=Math.hypot((x-p.x)/scale,y-p.y);if(dd<d){d=dd;best=q;}}return best;}
+
+  function nearKey(p) {
+    let best=null,score=Infinity;
+    for(const key of exhibitKeys.filter(isPublished)){
+      const {x,y}=exhibits[key],d=Math.hypot((p.x-x)/12,(p.y-y-28)/14);
+      if(d<=1&&d<score){best=key;score=d;}
+    }
+    return best;
+  }
+
+  // Ground-contact footprints: the sprite's upper body is not a floor obstacle.
+  function obstaclesNow(){
+    if(!room.clientWidth||!room.clientHeight)return [];
+    const rr=room.getBoundingClientRect(),w=room.clientWidth,h=room.clientHeight;
+    const px=rr.left+room.clientLeft,py=rr.top+room.clientTop;
+    const rx=clamp(player.offsetWidth*.21,8,14),ry=clamp(player.offsetWidth*.13,5,9);
+    return [...room.querySelectorAll('.station,.guide-map,[data-walk-obstacle]')].filter(el=>!el.hidden&&el.getClientRects().length).map(el=>{
+      const b=el.getBoundingClientRect(),guide=el.classList.contains('guide-map'),station=el.classList.contains('station');
+      const cx=(b.left+b.right)/2,half=guide?b.width*.22:b.width*.5;
+      const top=guide?b.bottom-Math.min(10,b.height*.17):station?b.bottom-b.height*.40:b.top;
+      const bottom=b.bottom+(guide?3:0);
+      return {l:(cx-half-rx-px)/w*100,r:(cx+half+rx-px)/w*100,t:(top-ry-py)/h*100,b:(bottom+ry-py)/h*100};
+    }).filter(o=>o.r>=5&&o.l<=95&&o.b>=38&&o.t<=91);
+  }
+
   function step(dx,dy,time) {
     const scale = 1 / Math.hypot(dx,dy);
     const previousX = position.x, previousY = position.y;
     const widthScale = clamp(room.clientHeight / room.clientWidth,0.52,1);
-    position.x = clamp(position.x + dx * scale * time * 49 * widthScale,5,95);
-    position.y = clamp(position.y + dy * scale * time * 49,38,91);
+    if(!Number.isFinite(scale)||time<=0)return;
+    const candidate={x:clamp(position.x+dx*scale*time*49*widthScale,5,95),y:clamp(position.y+dy*scale*time*49,38,91)};
+    const obstacles=touchTarget?touchTarget.obstacles:obstaclesNow();
+    const from={x:position.x,y:position.y};
+    if(safeSegment(from,candidate,obstacles)){position.x=candidate.x;position.y=candidate.y;}
+    else if(!touchTarget){
+      const slideX={x:candidate.x,y:from.y},slideY={x:from.x,y:candidate.y};
+      const slides=[slideX,slideY].sort((a,b)=>Math.hypot((b.x-from.x)/widthScale,b.y-from.y)-Math.hypot((a.x-from.x)/widthScale,a.y-from.y));
+      const slide=slides.find(p=>safeSegment(from,p,obstacles)&&(p.x!==from.x||p.y!==from.y));
+      if(slide){position.x=slide.x;position.y=slide.y;}
+    }
     if (dx) player.dataset.face = dx < 0 ? 'left' : 'right';
     if (previousX !== position.x || previousY !== position.y) {
       walkingUntil = performance.now() + 105;
@@ -752,13 +813,20 @@ body[data-museum-hall="light"] .station .display,body[data-new-gallery] .station
     return {dx,dy,distance,time,arrive:distance<=49*Math.max(0,elapsed)+1e-7};
   }
 
-  function startTouchMove(x,y,key=null) {
-    if (isLobby || hall.hidden || details.open || guide.open || board.open) return false;
+  function startTouchMove(x,y,key=null,onArrival=null,arrivalLabel=null) {
+    if (isLobby || hall.hidden || details.open || guide.open || board.open || !room.clientWidth || !room.clientHeight) return false;
     stopMoving();
     player.getAnimations().forEach(animation=>animation.cancel());
-    touchTarget={x:clamp(x,5,95),y:clamp(y,38,91),key};
-    touchDestination.style.left=touchTarget.x+'%';
-    touchDestination.style.top=touchTarget.y+'%';
+    const requested={x:clamp(x,5,95),y:clamp(y,38,91)};
+    const obstacles=obstaclesNow(),widthScale=clamp(room.clientHeight/room.clientWidth,.52,1);
+    const start=recoverPoint(position,obstacles,widthScale);
+    if(!start){status.textContent='이동할 수 있는 바닥이 없어요.';return false;}
+    if(start.x!==position.x||start.y!==position.y){position.x=start.x;position.y=start.y;updatePosition();}
+    const route=planRoute(position,requested,obstacles,widthScale,key?p=>nearKey(p)===key:()=>true);
+    if(!route){status.textContent='갈 수 있는 통로를 찾지 못했어요. 다른 위치를 선택하세요.';return false;}
+    touchTarget={requested,key,onArrival,arrivalLabel,obstacles,points:route.points,goal:route.goal};
+    touchDestination.style.left=route.goal.x+'%';
+    touchDestination.style.top=route.goal.y+'%';
     touchDestination.hidden=false;
     room.dataset.touchMoving='true';
     status.textContent=key?exhibits[key].name+' 전시대로 이동 중이에요.':'선택한 위치로 이동 중이에요.';
@@ -766,27 +834,37 @@ body[data-museum-hall="light"] .station .display,body[data-new-gallery] .station
   }
 
   function advanceTouchMove(elapsed) {
-    if (!touchTarget || !room.clientWidth || !room.clientHeight) return;
-    const target=touchTarget;
-    const widthScale=clamp(room.clientHeight/room.clientWidth,0.52,1);
-    const d=touchDelta(position,target,widthScale,elapsed);
-    if (d.distance>1e-7 && d.time>0) step(d.dx,d.dy,d.time);
-    if (d.arrive) {
-      position.x=target.x;
-      position.y=target.y;
-      if(target.key) currentTourStop=target.key;
-      clearTouchTarget();
-      player.dataset.walking='false';
-      updatePosition();
-      status.textContent=nearby?exhibits[nearby].name+' 전시대에 도착했어요.':'선택한 위치에 도착했어요.';
+    if(!touchTarget||!room.clientWidth||!room.clientHeight)return;
+    const target=touchTarget,widthScale=clamp(room.clientHeight/room.clientWidth,.52,1);
+    let left=elapsed;
+    while(touchTarget===target&&target.points.length){
+      const waypoint=target.points[0],d=touchDelta(position,waypoint,widthScale,left);
+      if(d.distance>1e-7&&d.time>0){
+        if(!safeSegment(position,waypoint,target.obstacles)){startTouchMove(target.requested.x,target.requested.y,target.key,target.onArrival,target.arrivalLabel);return;}
+        step(d.dx,d.dy,d.time);
+      }
+      if(!d.arrive)return;
+      position.x=waypoint.x;position.y=waypoint.y;updatePosition();target.points.shift();left=Math.max(0,left-d.time);
+      if(left<=1e-9&&target.points.length)return;
     }
+    if(touchTarget!==target)return;
+    if(target.key)currentTourStop=target.key;
+    clearTouchTarget();player.dataset.walking='false';updatePosition();
+    status.textContent=target.arrivalLabel||(nearby?exhibits[nearby].name+' 전시대에 도착했어요.':'이동 가능한 위치에 도착했어요.');
+    if(target.onArrival)target.onArrival();
   }
 
-  function touchStation(key) {
-    if(!isPublished(key)) return false;
+  function touchStation(key,onArrival=null) {
+    if(!isPublished(key))return false;
     const item=exhibits[key];
-    return startTouchMove(item.x-7,item.y+34,key);
+    return startTouchMove(item.x-7,item.y+34,key,onArrival);
   }
+
+  window.addEventListener('resize',()=>{
+    if(isLobby||hall.hidden||!room.clientWidth||!room.clientHeight)return;
+    if(touchTarget){const t=touchTarget;startTouchMove(t.requested.x,t.requested.y,t.key,t.onArrival,t.arrivalLabel);}
+    else{const p=recoverPoint(position,obstaclesNow(),clamp(room.clientHeight/room.clientWidth,.52,1));if(p){position.x=p.x;position.y=p.y;updatePosition();}}
+  });
 
   // One click path handles mouse, touch and pen; controls retain their own actions.
   room.addEventListener('click',event=>{
@@ -1070,8 +1148,7 @@ body[data-museum-hall="light"] .station .display,body[data-new-gallery] .station
       }
       if (details.open) details.close();
       if (guide.open) guide.close();
-      walkTo(target);
-      if (/(?:보여|열어|보기)/.test(command)) openExhibit(target,trigger);
+      walkTo(target,/(?:보여|열어|보기)/.test(command)?()=>openExhibit(target,trigger):null);
       return;
     }
     if (details.open || guide.open) {
@@ -1478,44 +1555,25 @@ body[data-museum-hall="light"] .station .display,body[data-new-gallery] .station
       station.setAttribute('aria-label',exhibits[key].name + ' 전시대');
       station.querySelector('.plate').textContent = exhibits[key].name;
     }
+    if(touchTarget)stopMoving();
     nearby = undefined;
     if (!isPublished(currentTourStop)) currentTourStop = null;
     updatePosition();
     updateCount();
   }
 
-  function walkTo(key) {
-    if (!isPublished(key)) return false;
-    stopMoving();
+  function walkTo(key,onArrival=null) {
+    if(!isPublished(key))return false;
     stopNarration();
-    const start = {x:position.x,y:position.y};
-    const item = exhibits[key];
-    position.x = item.x - 7;
-    position.y = item.y + 34;
-    if (position.x !== start.x) player.dataset.face = position.x < start.x ? 'left' : 'right';
-    currentTourStop = key;
-    updatePosition();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      player.getAnimations().forEach(animation => animation.cancel());
-      const duration = 480;
-      walkingUntil = performance.now() + duration;
-      player.dataset.walking = 'true';
-      player.animate([{left:start.x+'%',top:start.y+'%'},{left:position.x+'%',top:position.y+'%'}],{duration,easing:'ease-out'});
-    }
-    return true;
+    return touchStation(key,onArrival);
   }
 
   function returnToEntrance() {
-    if (details.open) details.close();
-    if (guide.open) guide.close();
-    stopMoving();
+    if(details.open)details.close();
+    if(guide.open)guide.close();
     stopNarration();
-    player.getAnimations().forEach(animation => animation.cancel());
-    position.x = 50;
-    position.y = 79;
-    currentTourStop = null;
-    updatePosition();
-    status.textContent = '입구로 돌아왔어요.';
+    currentTourStop=null;
+    startTouchMove(50,79,null,null,'입구로 돌아왔어요.');
   }
 
   function nextStop(trigger) {
@@ -1525,7 +1583,7 @@ body[data-museum-hall="light"] .station .display,body[data-new-gallery] .station
     const index = available.indexOf(nearby || currentTourStop) + 1;
     if (!available[index]) {
       returnToEntrance();
-      status.textContent = available.length ? '마지막 전시를 지나 입구로 돌아왔어요.' : '지금 공개된 전시가 없어요.';
+      if(!available.length)status.textContent='지금 공개된 전시가 없어요.';
       trigger?.focus();
       return;
     }
@@ -1560,7 +1618,9 @@ body[data-museum-hall="light"] .station .display,body[data-new-gallery] .station
   get('entry-guide').addEventListener('click', event => openGuide(event.currentTarget));
   for (const key of exhibitKeys) {
     room.querySelector('[data-guide="' + key + '"]').addEventListener('click', event => {
-      if (walkTo(key)) openExhibit(key,event.currentTarget);
+      const trigger=event.currentTarget;
+      if(key===nearby)openExhibit(key,trigger);
+      else walkTo(key,()=>openExhibit(key,trigger));
     });
   }
   get('next-exhibit').addEventListener('click', event => nextStop(event.currentTarget));
