@@ -1,6 +1,6 @@
 {
-  "version": "5.22",
-  "asset_url": "https://github.com/wisewhisper/wisewhisper.github.io/releases/download/v5.22/WiseWhisper_v5_22.exe",
-  "sha256": "ba3c31b655fcbea96f095734e4ee6667448d22b9eb069865995c6d53b79ad718",
+  "version": "5.23",
+  "asset_url": "https://github.com/wisewhisper/wisewhisper.github.io/releases/download/v5.23/WiseWhisper_v5_23.exe",
+  "sha256": "3b9a6e03a42a42e9c2d7552130d8eb8c49d7505eff2657287559e9b383a3245c",
   "notes": "Windows용 자동 업데이트 · 안정성 및 실행 방식 개선"
 }
