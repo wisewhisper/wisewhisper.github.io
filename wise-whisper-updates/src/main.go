@@ -26,7 +26,7 @@ import (
 	"unsafe"
 )
 
-const version = "5.21"
+const version = "5.22"
 const updateRepo = "wisewhisper/wisewhisper.github.io"
 const manifestURL = "https://raw.githubusercontent.com/wisewhisper/wisewhisper.github.io/main/wise-whisper-updates/manifest.json"
 const defaultPort = "127.0.0.1:39257"
