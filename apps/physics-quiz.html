@@ -123,20 +123,65 @@ body{background:radial-gradient(ellipse at 30% 5%,#192d58,transparent 48%),radia
   .layout.host input,.layout.host select,.layout.host textarea{font-size:16px}
   .layout.host button{min-height:44px}
 }
+
+/* === UI/UX 개선 패치 === */
+/* 1. 진입 화면 역할 분리 & 시각적 위계 */
+#entry { display: grid; gap: 14px; }
+#joinForm { background: #0d1930; border: 1px solid #3c547d; border-radius: 14px; padding: 14px; }
+.nickChipRow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.nickChip { min-height: 30px; padding: 3px 10px; font-size: .8rem; border-radius: 99px; background: #1d3154; border-color: #5b7cb5; color: #dbeaff; }
+.nickChip:hover { background: #294575; }
+
+/* 2. 과학 지문 가독성 (좌측 정렬 + 넉넉한 행간) */
+.board h2 { text-align: left; line-height: 1.52; letter-spacing: -0.01em; }
+#explain { text-align: left; line-height: 1.6; font-size: .96rem; }
+
+/* 3. 전광판 상태 기반(State-driven) 화면 비중 조절 */
+#stage[data-phase="open"] .board { padding: clamp(16px, 2.4vw, 28px); border-color: var(--mint); }
+#stage[data-phase="open"] #arena { height: clamp(210px, 30vw, 370px); transition: height .28s ease; }
+#stage[data-phase="revealed"] #arena { height: clamp(270px, 42vw, 500px); transition: height .28s ease; }
+
+/* 4. 마감 5초 전 타이머 강조 애니메이션 */
+#clock.urgent { color: #ff7b9c; animation: pulseUrgent .7s ease-in-out infinite; }
+@keyframes pulseUrgent { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* 5. 모바일 학생 컨트롤러(엄지 영역 대형화 + 제출 완료 피드백 + 색각 이상 이중 단서) */
+.zone { min-height: 56px; padding: 10px 12px; border-radius: 12px; transition: transform .1s ease, filter .15s ease; }
+.zone:enabled:active { transform: scale(.98); }
+.zone b { font-size: 1.35rem; min-width: 1.6em; text-align: center; }
+.zone[data-correct="true"]::after { content: "✓ 정답"; font-size: .78rem; font-weight: 800; color: #09261b; background: #8effc7; padding: 2px 7px; border-radius: 99px; margin-left: 6px; white-space: nowrap; }
+#submitBanner { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #153447; border: 1px solid #59c9c3; color: #c7fff7; font-size: .88rem; font-weight: 700; text-align: center; }
+@media (max-width: 600px) {
+  .zones { grid-template-columns: 1fr; gap: 8px; }
+  .zone { min-height: 60px; }
+}
+
+/* 6. 프로젝터 QR 접이식 미니화 */
+#projectorJoin { cursor: pointer; user-select: none; }
+#projectorJoin.compact img { display: none; }
+#projectorJoin.compact { padding: 6px 12px; border: 1px solid var(--mint); }
+
+/* 7. 교실 프로젝터 고대비 테마 */
+body.high-contrast { background: #000 !important; color: #fff !important; }
+body.high-contrast .panel, body.high-contrast .stage, body.high-contrast .board { background: #0a0a0a !important; border-color: #fff !important; box-shadow: none !important; }
+body.high-contrast .muted, body.high-contrast .ruleHint { color: #e2e8f0 !important; }
+body.high-contrast .zone { background: #111 !important; border-width: 2px !important; }
 </style>
 </head>
 <body>
 <main class="wrap">
-<header><h1>과학 퀴즈 광장 <small style="font-size:.55em;color:#85f3d8">시즌 3</small></h1><button id="full" hidden>전광판 전체화면</button></header>
+<header><h1>과학 퀴즈 광장 <small style="font-size:.55em;color:#85f3d8">시즌 3.5</small></h1><div class="row"><button id="contrastToggle" type="button">고대비 화면</button><button id="full" hidden>전광판 전체화면</button></div></header>
 <p id="notice" role="status" hidden></p>
 <section class="panel" id="entry">
   <h2>참여 방식</h2>
   <form id="joinForm">
     <label>방 코드<input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
     <label>닉네임<input id="nickname" maxlength="16" required placeholder="예: 파동07" autocomplete="off"></label>
+    <label><input type="checkbox" id="rememberNick" style="width:auto"> 개인 기기에서만 닉네임 기억</label>
     <button class="primary">학생으로 입장</button>
   </form>
   <div id="offline" class="stack" hidden>
+    <a id="classZip" hidden style="color:inherit;padding:12px;border:1px solid currentColor;border-radius:14px" href="./physics-quiz.zip?v=35" download>학급 수업용 ZIP 받기 · PC에서 서버 실행</a>
     <button id="preview" class="primary">🏀 빈 경기장 미리보기</button>
     <p class="ruleHint">학생 0명으로 출제와 정답 공개를 연습합니다. 실제 수업은 교실 서버에서 열어 주세요.</p>
     <button id="compose" type="button">교사용 문항 만들기</button>
@@ -144,7 +189,6 @@ body{background:radial-gradient(ellipse at 30% 5%,#192d58,transparent 48%),radia
   </div>
   <button id="browse" class="bankButton">문제은행 · 2,150문항 골라 담기</button>
   <div class="entryPractice">
-    <p><a style="color:inherit;text-decoration:underline" href="./physics-quiz.zip" download>교실 실시간 수업용 ZIP 다운로드</a> · PC에서 서버 실행 후 학생 QR 입장</p>
     <div class="row"><h2>주제별 연습</h2><button id="fun" class="primary">😄 넌센스 5문제</button><button id="news" class="primary">📰 시사상식 5문제</button><button id="quick" class="primary">🎲 일반상식 5문제</button></div>
     <div class="stack">
       <label>과목<select id="practiceSubject"></select></label>
@@ -171,10 +215,11 @@ body{background:radial-gradient(ellipse at 30% 5%,#192d58,transparent 48%),radia
     <div class="board"><h2 id="question"></h2></div>
     <div class="floor" id="floor">
       <div id="burst" aria-hidden="true"></div><canvas id="arena" aria-label="농구 코트에서 캐릭터가 이동하고 관중이 응원하는 과학 퀴즈 광장"></canvas>
-      <div id="projectorJoin" hidden><img id="projectorQr" alt="학생 입장 QR"><strong id="projectorCode"></strong></div>
+      <div id="projectorJoin" role="button" tabindex="0" hidden><span>입장 QR ↕</span><img id="projectorQr" alt="학생 입장 QR"><strong id="projectorCode"></strong></div>
       <div class="arenaInfo"><span id="hall"></span><span id="cheerStatus"></span></div>
     </div>
     <div id="zones" class="zones"></div>
+    <div id="submitBanner" role="status" hidden></div>
     <div id="projector" class="row"><button id="projectStart" class="primary">선택한 문제 출제</button><button id="projectNext" class="primary" hidden>다음 문제 출제</button><button id="projectLock">마감</button><button id="projectReveal">정답 공개</button><button id="projectExit">전체화면 닫기</button></div>
     <p id="explain" hidden></p>
     <div id="stageActions" class="row"><button id="retryPractice" class="primary" hidden>틀린 문제 다시 풀기</button><button id="nextPractice" class="primary" hidden>다음 문제</button><button id="skipSpectator" hidden>이 문항 정답 보기</button><button id="cheer" type="button" hidden>응원하기</button><button id="leave" hidden>입장 화면으로</button></div>
@@ -265,7 +310,13 @@ body{background:radial-gradient(ellipse at 30% 5%,#192d58,transparent 48%),radia
       <div id="questionActions" class="row"><button id="replay" hidden>방금 문제 다시 내기</button><button id="start" class="primary">출제</button><button id="nextQuestion" class="primary" hidden>다음 문제 출제</button><button id="lock">마감</button><button id="reveal">정답 공개</button></div>
     </div>
     <label class="check"><input id="livePeers" type="checkbox" checked>학생 화면에서 친구 이동 보이기</label>
-    <details><summary>학생별 누적 점수</summary><ol id="roster"></ol></details>
+    <details><summary>학생별 누적 점수</summary><div id="reportTools" hidden>
+<p>포인트순 · 동점이면 정답 수 순입니다. 정답률은 응시 가능 문항 기준이며 미응답도 포함합니다.</p>
+<div class="row"><button id="exportCsv">결과 CSV</button><button id="review35">문항별 분석</button></div>
+<div id="detail35"></div>
+<details><summary>여러 수업 포인트 합산</summary>
+<p>같은 학급과 별명을 사용하세요. 수업 종료 후 새 방을 만들기 전에 저장하세요. 이 브라우저에만 보관되며 같은 방을 다시 저장하면 갱신됩니다.</p>
+<input id="group35" placeholder="학급명 (예: 1-3)" maxlength="32"><div class="row"><button id="save35">이번 수업 저장</button><button id="read35">누적 보기</button><button id="delete35">학급 기록 삭제</button></div><ol id="totals35"></ol></details></div><ol id="roster"></ol></details>
     <button id="reset">새 방 만들기</button>
   </aside>
 </div>
@@ -26255,7 +26306,7 @@ const $ = id => document.getElementById(id);
 const show = (id, visible) => { $(id).hidden = !visible; };
 const text = (id, value) => { $(id).textContent = value; };
 const standaloneAuthor=document.body.hasAttribute('data-standalone-author');
-const local=true || standaloneAuthor || ['file:','content:'].includes(location.protocol);
+const local=location.hostname.endsWith(".github.io") || standaloneAuthor || ['file:','content:'].includes(location.protocol);
 const params = new URLSearchParams(location.search);
 const mobileTeacher=params.has('mobile');
 let teacherKey = new URLSearchParams(location.hash.slice(1)).get('teacher') || '';
@@ -26917,6 +26968,7 @@ function apply(next){
     duration=Math.max(next.remaining,1000);
   }
   const previous=state;
+  if(previous?.code!==next.code || previous?.round!==next.round) $('detail35').replaceChildren();
   state=next; stamp=performance.now();
   renderRewards(previous);
   render();
@@ -27038,12 +27090,12 @@ function render(){
     $('projectLock').disabled=$('lock').disabled;
     $('projectReveal').disabled=$('reveal').disabled;
     $('livePeers').checked=state.livePeers;
-    show('projectorJoin',phase==='lobby' && Boolean($('projectorQr').getAttribute('src')));
+    show('projectorJoin',Boolean($('projectorQr').getAttribute('src')));
     text('roomCode','방 코드 '+state.code); text('projectorCode',state.code);
     $('link').href=state.joinUrl; text('link',state.joinUrl);
-    const stats=[...state.roster].sort((a,b)=>b.score-a.score);
-    $('roster').replaceChildren(...stats.map(({name,score,points,eliminated})=>{
-      const row=document.createElement('li'); row.textContent=name+' · 정답 '+score+'개 · '+points+'P'+(eliminated?' · 관전':''); return row;
+    const stats=[...state.roster].sort(rank35);
+    $('roster').replaceChildren(...stats.map(({name,score,points,eliminated,attempts})=>{
+      const row=document.createElement('li'); row.textContent=name+' · 정답 '+score+'/'+(attempts||0)+' ('+rate35(score,attempts)+') · '+points+'P'+(eliminated?' · 관전':''); return row;
     }));
     if(!local && qrCodeShown!==state.code){
       const room=state.code;
@@ -27052,7 +27104,7 @@ function render(){
       api('qr').then(({svg})=>{
         if(state?.code!==room) return;
         $('projectorQr').src=$('qr').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-        show('qr',true); show('projectorJoin',state.phase==='lobby');
+        show('qr',true); show('projectorJoin',true);
       }).catch(()=>{if(state?.code===room) qrCodeShown='';});
     }
   }
@@ -27654,16 +27706,16 @@ async function changeMobileLink(path){
 $('issueMobile').onclick=()=>changeMobileLink('mobile-link');
 $('revokeMobile').onclick=()=>changeMobileLink('mobile-revoke');
 $('code').value=params.get('room') || '';
-$('nickname').value=storage('nickname');
+$('nickname').value='';
 $('joinForm').onsubmit=async event=>{
   event.preventDefault();
-  const formButton=$('joinForm').querySelector('button');
+  const formButton=$('joinForm').querySelector('button:not([type=button])');
   formButton.disabled=true;notify();
   const code=$('code').value, name=$('nickname').value.trim();
   token=storage('seat:'+code);
   try{
     const joined=await api('join',{code,name});
-    token=joined.token; storage('seat:'+code,token); storage('nickname',joined.state.name);
+    token=joined.token; storage('seat:'+code,token); try{if($('rememberNick').checked)localStorage.setItem('quiz-last-nick35',joined.state.name);else localStorage.removeItem('quiz-last-nick35')}catch{}
     openView('student'); apply(joined.state);
   }catch(error){notify(error.message);}
   finally{formButton.disabled=false;}
@@ -27915,6 +27967,7 @@ $('loadPicked').onchange=()=>{
 
 async function boot(){
   if(local){
+    show('classZip',location.hostname.endsWith('.github.io'));
     show('joinForm',false); show('offline',true);
     if(standaloneAuthor){
       $('compose').click();
@@ -27933,6 +27986,115 @@ async function boot(){
   }
   catch { entry(); notify(mobileTeacher?'서버가 켜져 있는지 확인하고 새 교사용 QR로 접속해 주세요.':'교사 실행 파일로 서버를 열면 교사 화면을 사용할 수 있습니다.'); }
 }
+
+/* === UI/UX 개선 패치 스크립트 === */
+/* 1. 프로젝터 고대비 테마 토글 */
+$('contrastToggle').onclick = () => {
+  const on = document.body.classList.toggle('high-contrast');
+  $('contrastToggle').textContent = on ? '기본 화면' : '고대비 화면';
+  try { localStorage.setItem('quiz-high-contrast', on ? '1' : ''); } catch {}
+};
+try {
+  if (localStorage.getItem('quiz-high-contrast') === '1') $('contrastToggle').click();
+} catch {}
+
+/* 2. 최근 닉네임 원터치 채우기 + QR 접속 시 닉네임 자동 포커스 */
+const rank35=(a,b)=>b.points-a.points||b.score-a.score;
+const rate35=(n,d)=>d?Math.round(n*100/d)+'%':'—';
+try{
+ localStorage.removeItem('quiz-last-nick');
+ const saved=localStorage.getItem('quiz-last-nick35');
+ if(saved){$('rememberNick').checked=true;$('nickname').value=saved}
+ $('rememberNick').onchange=()=>{if(!$('rememberNick').checked){localStorage.removeItem('quiz-last-nick35');$('nickname').value=''}}
+}catch{}
+if(!local&&params.get('room'))$('nickname').focus();
+const panel35=$('projectorJoin');
+panel35.onclick=()=>{panel35.classList.toggle('compact');panel35.setAttribute('aria-expanded',String(!panel35.classList.contains('compact')))};
+panel35.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();panel35.click()}};
+function result35(h,p){
+ const c=h.responses[p.name],q=h.question;
+ return c===undefined?'제외':c===null?'미응답':(c===q.answer?'정답':'오답')+' · '+q.options[c]
+}
+function breakdown35(h){
+ const a=Object.values(h.responses),q=h.question,n=a.filter(x=>x===q.answer).length;
+ return ['Q'+h.round,q.text,q.options[q.answer],n,a.length,rate35(n,a.length),a.filter(x=>x===null).length]
+}
+async function report35(){
+ const data=await api('report');
+ if(!data.history.length||!data.roster.length)throw Error('학생 입장 후 정답을 공개한 문항이 있어야 합니다.');
+ data.roster.sort(rank35);return data
+}
+function bind35(id,fn){$(id).onclick=async()=>{try{await fn()}catch(e){notify(e.message)}}}
+bind35('review35',async()=>{
+ const {history,roster}=await report35(),box=$('detail35');box.replaceChildren();
+ for(const h of history){
+  const [num,t,a,n,d,p,m]=breakdown35(h),el=document.createElement('details'),head=document.createElement('summary');
+  head.textContent=num+' · '+p+' ('+n+'/'+d+') · 미응답 '+m+'명 · '+t;
+  const body=document.createElement('p');body.textContent='정답 '+a+' · '+h.question.explanation;el.append(head,body);
+  for(const student of roster){const line=document.createElement('div');line.textContent=student.name+' · '+result35(h,student);el.append(line)}
+  box.append(el)
+ }
+});
+bind35('exportCsv',async()=>{
+ const {history,roster}=await report35();
+ const rows=[['순위','닉네임','정답 수','누적 포인트','상태','대상 문항','정답률',...history.map(h=>'Q'+h.round)]];
+ roster.forEach((p,i)=>rows.push([i+1,p.name,p.score,p.points,p.eliminated?'관전':'참여',p.attempts,rate35(p.score,p.attempts),...history.map(h=>result35(h,p))]));
+ rows.push([],['번호','문항','정답','정답자','대상','정답률','미응답'],...history.map(breakdown35));
+ const cell=v=>'"'+String(v).replace(/^(?=\s*[=+@-])/,"'").replaceAll('"','""')+'"';
+ const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='과학퀴즈_'+state.code+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+});
+$('group35').oninput=()=>$('totals35').replaceChildren();
+for(const id of ['save35','read35','delete35'])bind35(id,async()=>{
+ const group=$('group35').value.trim();if(!group)throw Error('학급명을 입력하세요.');
+ const key='quiz35/class/'+group,box=$('totals35');
+ if(id==='delete35'){if(confirm(group+' 누적 기록 전체를 삭제할까요?')){localStorage.removeItem(key);box.replaceChildren()}return}
+ if(id==='save35'&&state.phase!=='revealed')throw Error('정답 공개 후 저장하세요.');
+ const data=id==='save35'?await report35():null;
+ const sessions=JSON.parse(localStorage.getItem(key)||'{}');
+ if(data){sessions[data.session]=data.roster;localStorage.setItem(key,JSON.stringify(sessions))}
+ const totals=new Map();
+ for(const people of Object.values(sessions))for(const p of people){
+  const row=totals.get(p.name)||{name:p.name,points:0,score:0,attempts:0};
+  for(const k of ['points','score','attempts'])row[k]+=p[k];
+  totals.set(p.name,row)
+ }
+ box.replaceChildren();box.append(group+' · '+Object.keys(sessions).length+'회 누적');
+ for(const p of [...totals.values()].sort(rank35)){const li=document.createElement('li');li.textContent=p.name+' · '+p.points+'P · '+p.score+'/'+p.attempts+' · '+rate35(p.score,p.attempts);box.append(li)}
+});
+/* 5. 기존 render() / tick() 확장: 상태 기반 레이아웃, 제출 배너, 5초 마감 경고 */
+const _origRender = render;
+render = function () {
+  _origRender();
+  if (!state) return;
+  $('stage').dataset.phase = state.phase;
+  const open = state.phase === 'open';
+  const observing = Boolean(state.eliminated);
+  const picked = state.choice !== null && state.choice !== undefined;
+  const showBanner = role !== 'teacher' && open && (picked || observing);
+  show('submitBanner', showBanner);
+  if (showBanner) {
+    text('submitBanner', observing
+      ? '📣 관전 모드입니다 · 하단 응원하기 버튼으로 친구들을 응원해 주세요!'
+      : '✅ 답안 제출 완료 · 다른 친구들을 기다리는 중입니다 (마감 전 변경 가능)');
+  }
+  if(role==='teacher'){
+    const qr=$('projectorJoin'), mode=state.code+(state.round?'play':'lobby');
+    if(qr.dataset.mode!==mode){qr.dataset.mode=mode;qr.classList.toggle('compact',state.round>0)}
+    qr.setAttribute('aria-expanded',String(!qr.classList.contains('compact')));
+    show('reportTools',!local);
+  }
+};
+
+const _origTick = tick;
+tick = function () {
+  _origTick();
+  if (!state) return;
+  const open = state.phase === 'open';
+  const left = open ? Math.max(0, state.remaining - (performance.now() - stamp)) : 0;
+  $('clock').classList.toggle('urgent', open && left > 0 && left <= 5000);
+};
+
 boot();
 </script>
 </body>
